@@ -406,9 +406,6 @@
     #welcome-text strong { color: var(--text-dark); font-weight: 600; }
     #welcome-text h3 { font-family: var(--body); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 1.8rem 0 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--cream3); font-style: normal; }
 
-    #crosssale ul { padding-left: 1.1rem; margin-bottom: 0.85rem; }
-    #crosssale ul li { font-size: 0.93rem; margin-bottom: 0.25rem; color: var(--text-mid); font-weight: 600; }
-    #crosssale > p { color: var(--text-mid); margin-bottom: 1.2rem; font-size: 0.93rem; }
 
     /* ── CALL SCRIPTS ── */
     #callscripts .scripts-tab-bar {
@@ -624,8 +621,6 @@
       <div class="header-divider"></div>
       <div class="header-stat"><div class="header-stat-num">17</div><div class="header-stat-label">Objection Scripts</div></div>
       <div class="header-divider"></div>
-      <div class="header-stat"><div class="header-stat-num">3</div><div class="header-stat-label">Cross-Sale Plays</div></div>
-      <div class="header-divider"></div>
       <div class="header-stat"><div class="header-stat-num">13</div><div class="header-stat-label">Resources</div></div>
     </div>
   </div>
@@ -637,9 +632,7 @@
     <li><button class="tab-link"        data-tab="bulletscript" onclick="showTab('bulletscript')">📋 Bullet Point Script</button></li>
     <li><button class="tab-link"        data-tab="rapport"      onclick="showTab('rapport')">💬 Rapport Ideas</button></li>
     <li><button class="tab-link"        data-tab="objections"   onclick="showTab('objections')">🗣️ Objections</button></li>
-    <li><button class="tab-link"        data-tab="crosssale"    onclick="showTab('crosssale')">🔄 Cross Sale</button></li>
     <li><button class="tab-link"        data-tab="resources"    onclick="showTab('resources')">📖 Resources</button></li>
-    <li><button class="tab-link"        data-tab="tips"         onclick="showTab('tips')">💡 Tips & Tricks</button></li>
     <li><button class="tab-link"        data-tab="callscripts"  onclick="showTab('callscripts')">📞 Call Scripts</button></li>
     <li><button class="tab-link"        data-tab="welcome-text" onclick="showTab('welcome-text')">💬 Text Templates</button></li>
   </ul>
@@ -1102,25 +1095,9 @@
   </div>
 </section>
 
-<!-- ══════════ CROSS SALE ══════════ -->
-<section id="crosssale" class="tab-content">
-  <div class="page-title"><span>Module 03</span>Cross Sale</div>
-  <ul><li><strong>Auto → Home</strong></li><li><strong>Home → Auto</strong></li><li><strong>Auto → Renters</strong></li></ul>
-  <p style="margin-top:0.6rem;">The goal is to keep it natural, assume the customer will be interested, and link coverage value, not just price.</p>
-  <h3>1 — Auto Quote → Home Quote</h3>
-  <div class="script-block agent"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent</span>"Okay, great - so my system is going to include a home quote as well, when was the last time you had the roof replaced?"</div></div>
-  <div class="script-block sky-alt"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent (if they hesitate)</span>"I totally get that, my system is going to make me run through it but I can remove it at the end — this way you can see what the rate would look like if you ever were to bundle it together. It also gives you the multiple policy discount which is the biggest discount you can get on the auto insurance."</div></div>
-  <h3>2 — Home Quote → Auto Quote</h3>
-  <div class="script-block agent"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent</span>"Now that we've got your homeowners policy squared away, I'm going to go ahead and pull up your auto insurance too so we can bundle them and unlock the multi-policy savings."<br><br>"Who do you currently have your vehicles insured with?"</div></div>
-  <div class="script-block sky-alt"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent (if happy with current)</span>"Totally understand — a lot of people say that, but when they see the bundle savings and realize they're often underinsured on their auto policy, it makes sense to take a look. Let's at least see what we can do for you. What vehicles do you currently drive?"</div></div>
-  <h3>3 — Auto Quote → Renters Quote</h3>
-  <div class="script-block agent"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent</span>"Alright, we've got your auto quote looking solid. Since you're currently renting, I'm going to go ahead and add renters insurance so we can bundle that too and apply the multi-policy discount."</div></div>
-  <div class="script-block sky-alt"><div class="script-avatar">A</div><div class="script-content"><span class="script-role">Agent (if hesitate)</span>"I totally get it — a lot of people assume their landlord's policy covers them, but it actually doesn't protect your stuff or liability. Renters coverage is super affordable — most people add it for around $15 and generally the discount it provides on the auto is higher than that, so it's actually saving you more money overall. It's a smart move."</div></div>
-</section>
-
 <!-- ══════════ RESOURCES ══════════ -->
 <section id="resources" class="tab-content">
-  <div class="page-title"><span>Module 04</span>Resources</div>
+  <div class="page-title"><span>Module 03</span>Resources</div>
   <div class="resource-grid">
     <a href="https://agencygateway1.allstate.com/apstatic/welcome.html" target="_blank" class="resource-item"><span class="resource-icon">🏢</span> Allstate main page</a>
     <a href="#texts" onclick="showTab('welcome-text');window.scrollTo(0,0);return false" class="resource-item"><span class="resource-icon">✉️</span> Quote follow-up texts</a>
@@ -1135,78 +1112,6 @@
     <a href="https://sdat.dat.maryland.gov/RealProperty/Pages/default.aspx" target="_blank" class="resource-item"><span class="resource-icon">🏛️</span> SDAT</a>
     <a href="https://www.mersinc.org/homeowners/mers-servicerid" target="_blank" class="resource-item"><span class="resource-icon">📄</span> Mortgage lookup</a>
     <a href="https://www.usecanopy.com/" target="_blank" class="resource-item"><span class="resource-icon">🌲</span> Canopy</a>
-  </div>
-</section>
-
-<!-- ══════════ TIPS ══════════ -->
-<section id="tips" class="tab-content">
-  <div class="page-title" style="max-width:1180px;margin-left:auto;margin-right:auto;padding:0 2rem;margin-bottom:1.5rem;"><span>Module 05</span>Tips & Tricks</div>
-  <div class="tips-grid">
-    <div class="tip-card">
-      <h3>🧮 Quoting & Pricing</h3>
-      <ul class="tip-list">
-        <li><strong>Run quotes strategically:</strong> If married, always run the quote in the spouse's name to see if the Insurance Score (IS) is lower.</li>
-        <li><strong>Always ask who the mortgage company is</strong> when you ask if they have a mortgage — it will allow you to use mycoverageinfo to see their policy many times.</li>
-        <li><strong>RCT drives pricing:</strong> Pricing is based more on RCT than rebuild amount.</li>
-        <li><strong>RCT optimizations:</strong><ul><li>Foundation: concrete → block</li><li>Plaster → drywall</li><li>Doors → hollow core (not solid)</li><li>HVAC → Central AC/Heat</li><li>Vinyl siding instead of aluminum</li><li>Built-in garage: exclude from livable square footage</li></ul></li>
-        <li><strong>Market value rejection:</strong> Find the highest supported value (Homes.com usually works best).</li>
-        <li><strong>Early signing bonus:</strong> Always make sure to have the early signing bonus on the home quote.</li>
-      </ul>
-    </div>
-    <div class="tip-card">
-      <h3>🛡️ Coverage & Discounts</h3>
-      <ul class="tip-list">
-        <li><strong>Review current coverage:</strong> Use MyCoverageInfo.com to check deductibles, rebuild amount, and pricing.</li>
-        <li><strong>Multi-policy savings:</strong> If they already have auto or home with Allstate, clearly explain how much the rate drops with bundling.</li>
-        <li><strong>Household rule:</strong> If boyfriend & girlfriend live together, Allstate treats them as married.</li>
-        <li><strong>Price-driven prospects:</strong> If you're higher, offer the budget option:<ul><li>30/60 limits</li><li>No PIP</li><li>$2,000 deductibles</li><li>No roadside or rental</li></ul></li>
-        <li><strong>Always offer to cancel:</strong> Never assume the customer will cancel their current insurance on their own.</li>
-      </ul>
-    </div>
-    <div class="tip-card">
-      <h3>📞 Follow-Up & Pipeline</h3>
-      <ul class="tip-list">
-        <li><strong>Persistence wins deals:</strong> Do not call or text once and move on. Follow up consistently until they respond.</li>
-        <li><strong>Revive ghosts:</strong> Go back through old texts from months ago and re-engage cold leads.</li>
-        <li><strong>Daily cleanup:</strong> Check your Neglected folder every day for quoted leads.</li>
-        <li><strong>Push for the real objection:</strong> Do not stop until the prospect gives the true reason they won't bind.</li>
-        <li><strong>Before hanging up on a non-competitive prospect:</strong> Always check for upcoming factors that could change the price — things like a renewal coming up, a claim that's about to fall off or age out, an upcoming birthday, or a new vehicle. Set a follow-up for when it matters.</li>
-      </ul>
-    </div>
-    <div class="tip-card">
-      <h3>⚙️ Systems & Process</h3>
-      <ul class="tip-list">
-        <li><strong>Never quote without required info:</strong> Always confirm a VIN before giving pricing.</li>
-        <li><strong>Build rapport:</strong> Make sure you are in rapport and not just having a transactional conversation. Give them a reason to want to do business with you.</li>
-        <li><strong>Call length check:</strong> If your call is over before 10 minutes, there's something we didn't do correctly or missed.</li>
-        <li><strong>Missing license numbers:</strong> Start a quote in the driver's name or check for a prior Allstate policy.</li>
-        <li><strong>Call recordings:</strong> If SMTP doesn't record, clear cache and retry.</li>
-        <li><strong>DND during calls:</strong> Prevent split recordings by enabling Do Not Disturb.</li>
-      </ul>
-    </div>
-    <div class="tip-card" style="grid-column: 1 / -1;">
-      <h3>💬 Rapport-Building Questions</h3>
-      <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:0.85rem;line-height:1.6;">Use these open-ended questions (not insurance-related) to build a real connection. Drop one or two naturally during the call — especially while you're pulling up reports or waiting on a quote.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;">
-        <ul class="tip-list">
-          <li>How do you like your car?</li>
-          <li>Where did you go to school?</li>
-          <li>What are your plans for this <strong>[upcoming holiday]</strong>?</li>
-          <li>What did you do this <strong>[last holiday]</strong>?</li>
-          <li>What did you do on your birthday that just passed?</li>
-          <li>What are you planning for your wife's upcoming birthday?</li>
-          <li>How long have you lived at that house?</li>
-        </ul>
-        <ul class="tip-list">
-          <li>How often do you take your boat / camping trailer out?</li>
-          <li>What kind of boat is that?</li>
-          <li>How do you like living right next to the <strong>[park/school/store]</strong>?</li>
-          <li>Do you haul anything with your truck?</li>
-          <li>How long have you worked there?</li>
-          <li>What kind of hours do you work?</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1326,7 +1231,7 @@
 #welcome-text .qt .qt-go{display:block;width:100%;min-height:58px;margin-top:18px;background:var(--gold);color:var(--text-dark);font-size:19px}
 #welcome-text .qt :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
-  <div class="page-title"><span>Module 06</span>Text Templates</div>
+  <div class="page-title"><span>Module 04</span>Text Templates</div>
 
   <div class="qt">
     <h3>Welcome texts</h3>
@@ -1350,6 +1255,7 @@
     <div class="qt-grid">
       <label>Customer's first name<input type="text" id="qt-cust" autocomplete="off"></label>
       <label>Salesperson's name<input type="text" id="qt-rep" autocomplete="off"></label>
+      <label>Company<select id="qt-co"><option>Allstate</option><option>Harbour Insurance Group</option></select></label>
       <label>What's going on?<select id="qt-sit"></select></label>
       <label>Did they give an objection?<select id="qt-obj"></select></label>
       <label>What was quoted<select id="qt-line"><option value="auto">Auto monoline</option><option value="home">Home monoline</option><option value="auto and home">Auto and home</option><option value="auto and renters">Auto and renters</option></select></label>
@@ -1368,7 +1274,7 @@
 
 <!-- ══════════ CALL SCRIPTS ══════════ -->
 <section id="callscripts" class="tab-content">
-  <div class="page-title"><span>Module 07</span>Call Scripts</div>
+  <div class="page-title"><span>Module 05</span>Call Scripts</div>
 
   <div class="callout green">
     <div class="callout-title">😊 Tone & Energy — Every Single Call</div>
@@ -1607,7 +1513,7 @@ const S=[
  a:["Just sent your {q} over.","Your {q} is on its way to you.","Good talking to you, I just sent that {q}.","Ok, your {q} is sent.","You should have your {q} now.","Got your {q} finished and sent it to you.","{q} is in your hands now, take your time with it."],
  c:["Let me know you got it?","What day works best to get it started?","When's a good time to go over it?","Any questions on it so far?","Did it come through ok?","Want to go through it together tomorrow?","If you don't see it check your spam, ok?","Does everything look right to you?"]},
 {n:"Quote follow-up",v:1,
- a:["Checking in on that {q} I sent you.","Did you get a chance to look at your {q}?","Wanted to see where your head's at on the {q}.","Been meaning to check in on your {q}.","Had your {q} open today and thought of you.","Any thoughts on that {q}?","Still have your {q} here.","Wanted to follow up on your {q} while it's on my mind.","Hope you got to look over the {q}."],
+ a:["Checking in on that {q} I sent you.","Did you get a chance to look at your {q}?","Wanted to see where your head's at on the {q}.","Been meaning to check in on your {q}.","Had your {q} open today and thought of you.","Any thoughts on that {q}?","Still have your {q} here.","Wanted to follow up on your {q} while it's on my mind.","Wondering if you got to look over the {q}."],
  c:["What day works best to get it set up?","Anything you want me to change on it?","What questions do you have for me?","Is there anything holding you back?","Is there a better day this week to get it going?","What'd you think?","Want to go over it for five minutes?","How does it compare to what you have now?","Where are you at with it?"]},
 {n:"They gave an objection",v:1,
  a:["Been thinking about what you told me on the {q}.","Wanted to come back to what you said about the {q}.","Appreciate you being straight with me on the {q}.","I looked back over your {q} after we talked.","Wanted to make sure I heard you right on the {q}.","Still thinking about our talk on the {q}."],
@@ -1720,7 +1626,7 @@ function savings(){
   return [`It saves you ${a}.`,`You'd be saving ${a}.`,`You'd pay ${a} less than you do now.`,`We got you ${a} in savings.`];
 }
 let pick,edited=false;const seen=[];
-const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),r:n()}};
+const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),r:n(),w:n()}};
 const at=(l,x)=>l[Math.floor(x*l.length)];
 function build(p){
   const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),skip=o&&/^(First|Just|Quote|They)/.test(x.n);
@@ -1730,8 +1636,8 @@ function build(p){
   let t=[skip?"":at(x.a,p.a),o?at(o.a,p.oa):"",v,at(asks,p.c)].filter(Boolean).join(" ");
   t=t.replaceAll("{r}",()=>at(R[+$("why").value].slice(1),p.r)).replaceAll("{b}",()=>at(B[$("add").value],p.r)).replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{m}",miss).replaceAll("{k}","your current company");
   t=t[0].toUpperCase()+t.slice(1);
-  if(!r&&!/^(I|I'm|I'll|I'd)\b/.test(t))t=t[0].toLowerCase()+t.slice(1);
-  const g=p.h<.6;return (g?"Hey":"Hi")+(n?" "+n:"")+(r?(g?", it's ":", this is ")+r+". ":", ")+t;
+  const g=p.h<.6,who=(r||"your agent")+" with "+$("co").value;
+  return (g?"Hey":"Hi")+(n?" "+n:"")+(g?", it's ":", this is ")+who+". "+at(WISH,p.w)+" "+t;
 }
 const hint=()=>val("save")&&!saving()?"Savings needs to be a number, like 40.":saving()&&!useSaving()?"Savings left out, since it doesn't fit this kind of text.":"Copy it and send, or click again for a different one.";
 function fresh(){
@@ -1739,6 +1645,8 @@ function fresh(){
   seen.push(t);if(seen.length>25)seen.shift();
   edited=false;$("msg").value=t;$("note").textContent=hint();
 }
+// Every follow-up text gets one of these right after the intro.
+const WISH=["Hope all is well.","I hope all is well.","Hope you're doing well.","Hope everything's going well.","Hope all is well with you.","Hope your week's going well.","Hope you and the family are doing well.","Hope things are good on your end.","Hope you've been well.","Hope your day's going good."];
 const ADDS={auto:[["home","Home"],["renters","Renters"]],home:[["auto","Auto"]]};
 let last="";
 function changed(e){
@@ -1747,7 +1655,7 @@ function changed(e){
   $("sit").options[b].disabled=!ADDS[l];if(!ADDS[l]&&+$("sit").value===b)$("sit").value=S.findIndex(x=>x.n==="Quote follow-up");
   $("add").innerHTML=(ADDS[l]||ADDS.auto).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
   if([...$("add").options].some(x=>x.value===had))$("add").value=had;
-  const x=S[+$("sit").value].n;store("fu-rep",val("rep"));
+  const x=S[+$("sit").value].n;store("fu-rep",val("rep"));store("fu-co",$("co").value);
   $("pdbox").hidden=!isAuto();$("whybox").hidden=x!=="Keep a lead warm";$("addbox").hidden=x!=="Add a bundle";$("items").hidden=x!=="Missing information";
   if(e&&/qt-(sit|obj)$/.test(e.target.id))return fresh();
   if(edited)$("note").textContent="Your edits were kept. Click for a new text to use this change.";
@@ -1756,7 +1664,7 @@ function changed(e){
 ["cust","rep","save"].forEach(i=>$(i).addEventListener("input",changed));
 // New customer: clear the savings so the last person's number isn't sent to someone else.
 $("cust").addEventListener("change",()=>{const n=val("cust");if(last&&n!==last&&val("save")){$("save").value="";changed();$("note").textContent="New customer, so I cleared the savings."}last=n});
-["sit","obj","line","pd","per","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
+["sit","obj","line","co","pd","per","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
 $("msg").addEventListener("input",()=>edited=true);
 $("go").onclick=fresh;$("copy").onclick=()=>copy("msg","note","Copied. Paste it into your text.");
 
@@ -1785,7 +1693,7 @@ function welcome(){
 ["policy","paid","date","pol2","date2"].forEach(i=>$(i).addEventListener("input",welcome));["type","homepay"].forEach(i=>$(i).addEventListener("change",welcome));
 $("wcopy").onclick=()=>copy("welcome","wnote",/\[/.test($("welcome").value)?"Copied, but it still has [blanks] to fill in.":"Copied. Paste it into your text.");
 
-$("rep").value=store("fu-rep");pick=roll();changed();fresh();welcome();
+$("rep").value=store("fu-rep");if([...$("co").options].some(o=>o.value===store("fu-co")))$("co").value=store("fu-co");pick=roll();changed();fresh();welcome();
 }
 </script>
 </body>

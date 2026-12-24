@@ -626,7 +626,7 @@
       <div class="header-divider"></div>
       <div class="header-stat"><div class="header-stat-num">3</div><div class="header-stat-label">Cross-Sale Plays</div></div>
       <div class="header-divider"></div>
-      <div class="header-stat"><div class="header-stat-num">12</div><div class="header-stat-label">Resources</div></div>
+      <div class="header-stat"><div class="header-stat-num">13</div><div class="header-stat-label">Resources</div></div>
     </div>
   </div>
 </header>
@@ -1123,7 +1123,7 @@
   <div class="page-title"><span>Module 04</span>Resources</div>
   <div class="resource-grid">
     <a href="https://agencygateway1.allstate.com/apstatic/welcome.html" target="_blank" class="resource-item"><span class="resource-icon">🏢</span> Allstate main page</a>
-    <a href="quote-texts.html" target="_blank" class="resource-item"><span class="resource-icon">✉️</span> Quote follow-up texts</a>
+    <a href="#texts" onclick="showTab('welcome-text');window.scrollTo(0,0);return false" class="resource-item"><span class="resource-icon">✉️</span> Quote follow-up texts</a>
     <a href="https://app.ringcentral.com" target="_blank" class="resource-item"><span class="resource-icon">📞</span> Ring Central Web Browser</a>
     <a href="https://dashboard.sellmethispen.ai/" target="_blank" class="resource-item"><span class="resource-icon">🤖</span> Sales AI tool</a>
     <a href="https://schmell.ricochet.me" target="_blank" class="resource-item"><span class="resource-icon">⚡</span> Ricochet</a>
@@ -1308,103 +1308,57 @@
 
 <!-- ══════════ TEXT TEMPLATES ══════════ -->
 <section id="welcome-text" class="tab-content">
+<style>
+#welcome-text .qt{background:var(--white);border:1px solid var(--cream3);border-radius:10px;padding:24px;margin-bottom:26px}
+#welcome-text .qt h3{font-family:var(--display);font-size:24px;line-height:1.2;color:var(--forest);margin:0 0 4px;padding:0;border:0;text-transform:none;letter-spacing:0}
+#welcome-text .qt>p{color:var(--text-mid);font-size:15px;margin:0 0 16px}
+#welcome-text .qt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+#welcome-text .qt label{display:block;font-size:14px;font-weight:600;color:var(--text-dark)}
+#welcome-text .qt input[type=text],#welcome-text .qt select{display:block;width:100%;height:46px;margin-top:5px;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;background:var(--cream);color:var(--text-dark);font:400 16px var(--body)}
+#welcome-text .qt [hidden]{display:none}
+#welcome-text .qt-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#welcome-text .qt-items label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;font-weight:400;cursor:pointer}
+#welcome-text .qt-items input{width:17px;height:17px;accent-color:var(--gold)}
+#welcome-text .qt textarea{display:block;width:100%;margin-top:16px;padding:16px 18px;border:0;border-radius:18px 18px 18px 4px;background:var(--cream);color:var(--text-dark);font:400 17px/1.5 var(--body);resize:vertical;field-sizing:content;min-height:110px}
+#welcome-text .qt-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:var(--text-mid)}
+#welcome-text .qt button{min-height:46px;border:0;border-radius:8px;font:600 16px var(--body);cursor:pointer;padding:0 26px}
+#welcome-text .qt .qt-copy{background:var(--forest);color:var(--cream);flex:none}
+#welcome-text .qt .qt-go{display:block;width:100%;min-height:58px;margin-top:18px;background:var(--gold);color:var(--text-dark);font-size:19px}
+#welcome-text .qt :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
   <div class="page-title"><span>Module 06</span>Text Templates</div>
 
-  <div class="scripts-tab-bar">
-    <button class="scripts-tab-btn active" onclick="showTextPanel('welcome')"      id="tbtn-welcome">🤝 Welcome Text</button>
-    <button class="scripts-tab-btn"        onclick="showTextPanel('outbound-sms')" id="tbtn-outbound-sms">📤 Initial Outbound</button>
-    <button class="scripts-tab-btn"        onclick="showTextPanel('quote-follow')" id="tbtn-quote-follow">📋 Quote Follow-Up</button>
-    <button class="scripts-tab-btn"        onclick="showTextPanel('lead-follow')"  id="tbtn-lead-follow">🔁 Lead Follow-Up</button>
-    <button class="scripts-tab-btn"        onclick="showTextPanel('ghost')"        id="tbtn-ghost">👻 Ghost Texts</button>
-  </div>
-
-  <div id="tpanel-welcome" class="scripts-panel active">
-    <div class="callout green" style="margin-bottom:1.8rem;">
-      <div class="callout-title">📋 After the Sale</div>
-      <p>Send the relevant template immediately after binding the policy. Fill in all policy numbers and payment dates before sending.</p>
+  <div class="qt">
+    <h3>Welcome texts</h3>
+    <p>Send right after you bind the policy.</p>
+    <div class="qt-grid">
+      <label>Policy type<select id="qt-type"><option value="auto">Auto</option><option value="renters">Renters</option><option value="escrow">Home, paid by escrow</option><option value="selfpay">Home, self-pay</option></select></label>
+      <label>Policy number<input type="text" id="qt-policy" autocomplete="off"></label>
+      <label id="qt-paidbox">Today's payment<input type="text" id="qt-paid" autocomplete="off" placeholder="$180"></label>
+      <label id="qt-datebox">Monthly payment date<input type="text" id="qt-date" autocomplete="off" placeholder="5th"></label>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:1.2rem;">
-<div class="txt-card">
-  <div class="txt-card-head">
-    <div class="txt-card-label">Auto Policy</div>
-    <div class="txt-card-tag">Welcome Text</div>
+    <textarea id="qt-welcome" rows="9" aria-label="Welcome text, editable"></textarea>
+    <div class="qt-row"><span id="qt-wnote" role="status"></span><button class="qt-copy" id="qt-wcopy">Copy</button></div>
   </div>
-  <div class="txt-card-body">
-    <div class="txt-msg" id="wt-auto">
-Welcome to Allstate!
 
-For customer service please call 4106653602. When the system asks how it can help you, say the word agent to be directed to our in-house customer service team.
-
-Please watch for an email asking you to log in or download the app to sign your policies. Be sure to enroll in eBill and ePolicy.
-
-Your policy number is Policy Number. Todays payment is X and each month moving forward Allstate will send a request to your bank on the X date. If you need a few extra days you can suspend a payment on the app or at Allstate.com. This will also give you a 7 day extension on your payment. All bills can be paid on the app or Allstate.com.
-
-Be sure to set up Drivewise. Drivewise is a great discount - you get 10 percent off now and at renewal anywhere from 3 to 15 percent. All drivers on the policy need to participate to be eligible for the maximum discount.
-
-Please send me a copy of the registration as the car needs to be owned or co-owned.
+  <div class="qt">
+    <h3>Follow-up texts</h3>
+    <p>Put in the name, pick what's going on, and send it.</p>
+    <div class="qt-grid">
+      <label>Customer's first name<input type="text" id="qt-cust" autocomplete="off"></label>
+      <label>Salesperson's name<input type="text" id="qt-rep" autocomplete="off"></label>
+      <label>What's going on?<select id="qt-sit"></select></label>
+      <label>Did they give an objection?<select id="qt-obj"></select></label>
+      <label>What was quoted<select id="qt-line"><option value="auto">Auto</option><option value="home and auto">Home and auto</option><option value="home">Home</option><option value="renters">Renters</option><option value="condo">Condo</option><option value="life">Life</option></select></label>
+      <label id="qt-pdbox">Property damage we quoted<select id="qt-pd"><option value="300000">$300,000</option><option value="100000">$100,000</option><option value="50000">$50,000</option><option value="15000">$15,000 (Maryland minimum)</option></select></label>
+      <label id="qt-whybox" hidden>Reason to reach back out<select id="qt-why"></select></label>
+      <label id="qt-addbox" hidden>What to add<select id="qt-add"><option value="home">Home</option><option value="auto">Auto</option><option value="renters">Renters</option></select></label>
     </div>
-    <button class="txt-copy-btn" onclick="copyScript('wt-auto', this)">
-      ⎘ Copy Text
-    </button>
+    <div id="qt-items" class="qt-items" hidden></div>
+    <button class="qt-go" id="qt-go">Get a new text</button>
+    <textarea id="qt-msg" rows="4" aria-label="Follow-up text, editable"></textarea>
+    <div class="qt-row"><span id="qt-note" role="status"></span><button class="qt-copy" id="qt-copy">Copy</button></div>
   </div>
-</div>
-
-      <div class="txt-card">
-        <div class="txt-card-head">
-          <div class="txt-card-label">Renters Policy</div>
-          <div class="txt-card-tag">Welcome Text</div>
-        </div>
-        <div class="txt-card-body">
-          <div class="txt-msg" id="wt-renters"><br>Your Renters policy number is "<span class="placeholder">[Policy #]</span>" and each month moving forward we have your payment set up to come from your bank on the <span class="placeholder">[date]</span>.</div>
-          <button class="txt-copy-btn" onclick="copyScript('wt-renters', this)">⎘ Copy Text</button>
-        </div>
-      </div>
-
-      <div class="txt-card">
-        <div class="txt-card-head">
-          <div class="txt-card-label">Escrow Home Policy</div>
-          <div class="txt-card-tag">Welcome Text</div>
-        </div>
-        <div class="txt-card-body">
-          <div class="txt-msg" id="wt-escrow"><br>Your Home policy number is "<span class="placeholder">[Policy #]</span>". We are going to be sending the invoice to your mortgage company for them to pay. An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.</div>
-          <button class="txt-copy-btn" onclick="copyScript('wt-escrow', this)">⎘ Copy Text</button>
-        </div>
-      </div>
-
-      <div class="txt-card">
-        <div class="txt-card-head">
-          <div class="txt-card-label">Self-Pay Home Policy</div>
-          <div class="txt-card-tag">Welcome Text</div>
-        </div>
-        <div class="txt-card-body">
-          <div class="txt-msg" id="wt-selfpay"><br>Your Home policy number is "<span class="placeholder">[Policy #]</span>". An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.</div>
-          <button class="txt-copy-btn" onclick="copyScript('wt-selfpay', this)">⎘ Copy Text</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div id="tpanel-outbound-sms" class="scripts-panel">
-    <div class="callout gold" style="margin-bottom:1.8rem;"><div class="callout-title">📤 First Touch</div><p>Send these when reaching out to a lead for the first time. Keep it short, friendly, and low-pressure — the goal is just to get a response.</p></div>
-    <div class="txt-empty-state"><div class="txt-empty-icon">📤</div><div class="txt-empty-title">Coming Soon</div><div class="txt-empty-sub">Paste your initial outbound text templates here when you're ready.</div></div>
-  </div>
-
-  <div id="tpanel-quote-follow" class="scripts-panel">
-    <div class="callout gold" style="margin-bottom:1.8rem;"><div class="callout-title">📋 After Sending a Quote</div><p>Use these after you've already sent a quote and are following up to get a response.</p></div>
-    <div class="txt-empty-state"><div class="txt-empty-icon">📋</div><div class="txt-empty-title">Coming Soon</div><div class="txt-empty-sub">Paste your quote follow-up text templates here when you're ready.</div></div>
-  </div>
-
-  <div id="tpanel-lead-follow" class="scripts-panel">
-    <div class="callout gold" style="margin-bottom:1.8rem;"><div class="callout-title">🔁 Keeping Leads Warm</div><p>Use these to stay top of mind with leads who expressed interest but haven't moved forward yet.</p></div>
-    <div class="txt-empty-state"><div class="txt-empty-icon">🔁</div><div class="txt-empty-title">Coming Soon</div><div class="txt-empty-sub">Paste your lead follow-up text templates here when you're ready.</div></div>
-  </div>
-
-  <div id="tpanel-ghost" class="scripts-panel">
-    <div class="callout gold" style="margin-bottom:1.8rem;"><div class="callout-title">👻 Re-Engaging Cold Leads</div><p>Use these when someone has gone completely silent. The goal is one simple response — any response — to restart the conversation.</p></div>
-    <div class="txt-empty-state"><div class="txt-empty-icon">👻</div><div class="txt-empty-title">Coming Soon</div><div class="txt-empty-sub">Paste your ghost text templates here when you're ready.</div></div>
-  </div>
-
 </section>
 
 <!-- ══════════ CALL SCRIPTS ══════════ -->
@@ -1556,6 +1510,7 @@ Please send me a copy of the registration as the car needs to be owned or co-own
       if (section) section.classList.add('active');
     }
     window.showTab = showTab;
+    if (location.hash === '#texts') showTab('welcome-text');
 
     function showScriptsPanel(panelId) {
       document.querySelectorAll('.scripts-panel').forEach(p => p.classList.remove('active'));
@@ -1566,16 +1521,6 @@ Please send me a copy of the registration as the car needs to be owned or co-own
       if (btn)   btn.classList.add('active');
     }
     window.showScriptsPanel = showScriptsPanel;
-
-    function showTextPanel(panelId) {
-      document.querySelectorAll('#welcome-text .scripts-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('#welcome-text .scripts-tab-btn').forEach(b => b.classList.remove('active'));
-      const panel = document.getElementById('tpanel-' + panelId);
-      const btn   = document.getElementById('tbtn-' + panelId);
-      if (panel) panel.classList.add('active');
-      if (btn)   btn.classList.add('active');
-    }
-    window.showTextPanel = showTextPanel;
 
     function copyScript(elementId, btn) {
       const el = document.getElementById(elementId);
@@ -1643,6 +1588,183 @@ Please send me a copy of the registration as the car needs to be owned or co-own
 
 
 
+</script>
+<script>
+/* ══════════ TEXT TEMPLATES TOOL ══════════
+   Edit any line below to change the wording. a = openers, c = closing questions.
+   {q} = "auto quote", {m} = what's missing, {src} = how we have their info, {k} = their company */
+{
+const S=[
+{n:"First touch",v:0,
+ a:["{src}, so I wanted to introduce myself.","{src} and I'm the one working on it.","{src}. Most of it is ready to go.","{src}, figured a text might be easier than a call.","{src}, and I didn't want to leave you hanging.","{src}. I'm local and I'd be the one taking care of it."],
+ c:["Is this still something you're looking for?","Who do you have your insurance with now?","Got a couple minutes today, or is tomorrow better?","Ok if I ask you two quick questions to finish it?","What made you start looking?","What are you hoping to change about what you have now?","Better to text or call?"]},
+{n:"Just sent the quote",v:1,
+ a:["Just sent your {q} over.","Your {q} is on its way to you.","Good talking to you, I just sent that {q}.","Ok, your {q} is sent.","You should have your {q} now.","Got your {q} finished and sent it to you.","{q} is in your hands now, take your time with it."],
+ c:["Let me know you got it?","What day works best to get it started?","When's a good time to go over it?","Any questions on it so far?","Did it come through ok?","Want to go through it together tomorrow?","If you don't see it check your spam, ok?","Does everything look right to you?"]},
+{n:"Quote follow-up",v:1,
+ a:["Checking in on that {q} I sent you.","Did you get a chance to look at your {q}?","Wanted to see where your head's at on the {q}.","Been meaning to check in on your {q}.","Had your {q} open today and thought of you.","Any thoughts on that {q}?","Still have your {q} here.","Wanted to follow up on your {q} while it's on my mind.","Hope you got to look over the {q}."],
+ c:["What day works best to get it set up?","Anything you want me to change on it?","What questions do you have for me?","Is there anything holding you back?","Is there a better day this week to get it going?","What'd you think?","Want to go over it for five minutes?","How does it compare to what you have now?","Where are you at with it?"]},
+{n:"They gave an objection",v:1,
+ a:["Been thinking about what you told me on the {q}.","Wanted to come back to what you said about the {q}.","Appreciate you being straight with me on the {q}.","I looked back over your {q} after we talked.","Wanted to make sure I heard you right on the {q}.","Still thinking about our talk on the {q}."],
+ c:["Is that the main thing, or is there something else too?","What would need to change for it to work for you?","Mind if I ask what's holding you up the most?","Can I take one more look at it for you?","If we fix that part, are you good to go?","What would make this an easy yes?","Is it the price, the coverage, or the timing?"]},
+{n:"Ghosted",v:0,
+ a:["Haven't heard back on your {q}, so figured I'd try you again.","Think we lost touch on that {q}.","I know things get busy, just bumping your {q} back up.","Not sure if you saw my last text about the {q}.","It's been a minute since we talked about your {q}.","Not trying to bug you about the {q}.","Came across your {q} again today.","Figured I'd check if you're still thinking about that {q}.","Still have your {q} sitting here."],
+ c:["Still looking, or did you get it taken care of?","If it's a no that's totally fine, just let me know.","Did something about it not sit right?","Should I check back later on?","Just bad timing?","Did you end up going with someone else?","Want me to keep it open for you?","Even a quick no helps me out.","Is this still on your list?"]},
+{n:"Keep a lead warm",v:0,
+ a:["{r}"],
+ c:["Want me to run it again?","Worth another look?","Good time to talk this week?","Should I pull up fresh numbers for you?","Got a few minutes for me to check?","Want me to see where the price lands now?","Anything else change since we talked?","Is it a good time to look at it again?"]},
+{n:"Missing information",v:0,
+ a:["I'm working on your {q} and just need {m}.","Almost done with your {q}, only thing I'm missing is {m}.","Got most of your {q} done, still need {m}.","Can you get me {m} for your {q}?","Quick thing on your {q}, I still need {m}.","The only thing holding up your {q} is {m}.","I can finish your {q} once I have {m}."],
+ c:["Can you send that over when you get a sec?","If it's easier just call me and we'll knock it out.","Not sure where to find it? I can help.","Think you could grab that today?","Do you have that handy?","Want to do it over the phone real quick?","No rush, whenever you get a minute.","Would tonight or tomorrow be easier?"]},
+{n:"Add a bundle",v:0,
+ a:["{b}"],
+ c:["Want me to include it so you can see both numbers?","Ok if I run it? I can always take it off.","Worth a look?","Want to see what it does to the price?","Want to look at them side by side?","Any reason not to check?","Should I go ahead and run it?","Mind if I put the numbers together?"]},
+{n:"Last follow-up",v:0,
+ a:["This'll be my last text about your {q}.","I'll leave you alone on the {q} after this one.","Haven't been able to catch you on the {q}, so I'm going to close it out.","I don't want to keep filling up your phone about the {q}, so this is it from me.","Going to close out your {q} on my end.","Seems like now's not the right time for the {q}."],
+ c:["Want me to keep it open instead?","Ok if I check in before your next renewal?","If anything changes you've got my number.","Any reason to keep it open?","Just reply open if you want me to hang on to it.","Thanks either way for letting me quote it.","Anything I can answer before I do?"]}
+];
+const O=[
+{n:"It's more than I pay now",v:1,
+ a:["I get it, it's more than you're paying now.","Totally hear you on the price.","Fair, nobody wants to pay more.","I know the price jumped out at you.","Yeah, it's a little more than what you have."],
+ c:["Which would be easier to come up with?","What day works best to get you covered?","Want me to price a leaner version so you can compare?","What number were you hoping for?","If the price worked, would you want to move forward?","Is it the monthly or the total that bugs you?","Want to go through what's in it together?"]},
+{n:"Just paid / waiting for renewal",v:1,
+ a:["Makes sense, you just paid them.","Totally understand wanting to wait for the renewal.","Yeah, bad timing when you just made a payment.","I get it, you don't want to pay twice."],
+ c:["We can start now and ask {k} to refund what you haven't used, or set it for your renewal with nothing due today. Which is better for you?","When does it renew? I can set it up for that day with nothing due now.","Want to start now, or line it up for your renewal date?","Would the renewal date work better for you?","What date does yours renew?","If nothing's due today, want to get it scheduled?"]},
+{n:"Need to talk to my spouse",v:1,
+ a:["Makes sense, you should both be good with it.","Totally understand wanting to talk it over.","Of course, talk it over.","I'd want to check at home too."],
+ c:["Is there a better day to get this set up?","Did you two get a chance to talk?","Want to do a quick call with both of you?","Anything they'd want to know that I can answer?","When do you think you'll both have a minute?","Want me to send something short you can show them?"]},
+{n:"Want to shop around",v:1,
+ a:["Smart to compare.","Totally fair, I'd look around too.","No problem, get your quotes.","I'd do the same thing."],
+ c:["Check the property damage number on the others. What are they giving you?","Want to send me theirs so we compare the same coverage?","Is there a better day to get this set up?","Who else are you looking at?","How does mine stack up so far?","Want me to look over the others for you?"]},
+{n:"Just email me the quote",v:1,
+ a:["Absolutely, I'll send it over.","No problem, I can email it and text it to you.","Sure thing, I'll get it to you.","Yep, I can send that."],
+ c:["What day works best for you to get started?","When should I check back after you've looked?","Is the email I have for you still good?","Want me to text it too?","Can we pick a day now to go over it?","What part do you want to look at closest?"]},
+{n:"I'm really busy",v:0,
+ a:["Sorry, sounds like I caught you at a bad time.","No worries, I know you're busy.","Got it, I'll keep this quick.","I hear you, it's a busy time."],
+ c:["Is later this afternoon better, or tomorrow morning?","Want to just knock it out over text?","When's a good time to catch you?","Morning or evening better for you?","Should I try you tomorrow?","Can I text you the questions so you can answer when you're free?"]},
+{n:"Who is this?",v:0,
+ a:["Fair question. {src}.","Sorry, should've said that first. {src}.","Good question. {src}.","Totally fair to ask. {src}."],
+ c:["Is that still something you want to look at?","Ok if I send it over?","Did you already get it taken care of?","Are you still looking around?","Want me to send you what I have?","Is now an ok time to text?"]},
+{n:"I didn't request a quote",v:0,
+ a:["Sorry about that. {src}.","My mistake if this got to you by accident. {src}.","Got it, thanks for telling me. {src}.","Sorry for the mix up. {src}."],
+ c:["Want me to take you off the list, or would the price be useful?","Should I close it out for you?","Any interest in seeing it, or should I leave you be?","Would you rather I take you off?","Could somebody at home have asked for it?","Want me to leave it alone?"]},
+{n:"I'm not interested",v:0,
+ a:["Totally get it.","No problem at all.","Fair enough.","I hear you."],
+ c:["Ok if I check in before your next renewal, or should I close it out?","Is it the timing, or are you all set?","If that ever changes you've got my number.","Mind if I ask why, just so I know?","Want me to take you off my list?","Should I check back next year or leave it?"]},
+{n:"I already have insurance",v:0,
+ a:["Good, glad you're covered.","Right, looks like you're with {k}.","Makes sense, most people I talk to do.","Good to hear you've got something in place."],
+ c:["{pdq}","Want me to compare it side by side with ours?","When was the last time someone went over it with you?","How's it been with them?","Has your rate gone up lately?","Is there anything you'd change about it?"]},
+{n:"Just signed with someone else",v:0,
+ a:["Glad you got it taken care of.","Got it, no hard feelings.","Congrats on getting it done.","Nice, one less thing to deal with."],
+ c:["Who'd you end up going with?","{pdq}","Want me to double check the coverage against ours?","How'd the price come out?","Ok if I check in before it renews?","What made you pick them?"]},
+{n:"My spouse handles that",v:0,
+ a:["That's great, makes it easy on you.","Got it, no problem.","Makes sense, they're the one to talk to.","Same way at a lot of houses."],
+ c:["Want me to send you the price so you can pass it on?","Would it be easier if I texted both of you?","When would be a good time to catch you both?","What's the best way to reach them?","Is there a good time tonight for them?","Should I write up the short version for them?"]},
+{n:"Bad experience with your company",v:0,
+ a:["I'm sorry you went through that.","That's frustrating, I'd be upset too.","That shouldn't have happened, I'm sorry.","I get why you'd be careful after that."],
+ c:["What happened, if you don't mind me asking?","We're a separate local office, so I'd like to hear about it. What went wrong?","What would you want done differently?","Was it a claim, the price, or the service?","Would you be open to telling me about it?","Did anyone ever make it right?"]},
+{n:"Give me your price first",v:0,
+ a:["Happy to.","Sure, no problem.","Yep, I can do that.","No problem, I'd want the number too."],
+ c:["I just want to check a couple of discounts first. Do you own or rent?","Can I confirm two quick things so the number's right?","{pricea}","What are you paying now, so I can compare?","Any other drivers in the house?","Is it just the one car, or more?"]},
+{n:"No one can beat my rate",v:0,
+ a:["Nice, you must've shopped around.","That's great, sounds like a good rate.","Good for you, that's not easy to find.","If it's that good I'd hang on to it."],
+ c:["What are they charging you a month?","Did it go up at the last renewal?","{pdq}","When does it renew?","Want me to at least check that the coverage matches?","How long have you been with them?"]}
+];
+const R=[
+["Renewal coming up","Your renewal should be coming up, so I thought of you.","Isn't your renewal around now?","Before you renew, let me take another look for you.","Renewal time is usually when prices change, so I wanted to check in."],
+["Claim about to age off","That claim on your record should be close to aging off, and that could change your price.","Remember that claim that was hurting your rate? It should be about old enough to stop counting.","I made a note to check back when your claim got older."],
+["Birthday coming up","Your birthday's coming up, and sometimes that changes the rate.","Happy almost birthday! It might be worth running your numbers again.","I made a note that your birthday was coming up, and age can change the price."],
+["New vehicle","Heard you've got a new vehicle, so your numbers may look different now.","Congrats on the new ride! Your old numbers won't match it.","With a new vehicle in the mix I'd want to redo your {q}."],
+["Start date we set","The start date we set is coming up, so I wanted to make sure you're all good.","We're getting close to the date we picked to start your policy.","Your start date is almost here, and I have it on my calendar."],
+["Just checking back","It's been a while since we looked at your {q}, so I wanted to check back in.","Been a while! Your {q} came to mind.","Going through my notes and saw we never finished your {q}."]
+];
+const B={
+home:["Since we did your {q}, I can run your home too. Bundling gets you the multi-policy discount, and that's the biggest one on auto.","Quick question while I have your {q} open, when was the roof last replaced? I'd like to run a home quote with it for the multi-policy discount.","Do you own your place? If so I can quote it with the auto and see what the bundle does.","I didn't get to your home when we did the {q}. Putting them together gets you the multi-policy discount."],
+auto:["Now that your {q} is done, I'd like to look at your cars too. Bundling gets you the multi-policy discount, and a lot of people find out their property damage limit is low.","Who do you have your cars with? I can bundle them with your {q} for the multi-policy discount.","We never looked at your cars. Putting auto with your {q} gets you the multi-policy discount.","What are you driving these days? I can quote it along with your {q} and see what the bundle does."],
+renters:["Since you're renting, I can add renters to your {q}. Your landlord's policy doesn't cover your stuff, and it gets you the multi-policy discount.","A lot of people think the landlord's policy covers their things, but it doesn't. I can add renters to your {q} and get you the multi-policy discount.","Do you have renters insurance? If not I can put it with your {q} for the multi-policy discount.","Quick thought on your {q}, adding renters covers your stuff and gets you the multi-policy discount."]
+};
+const ITEMS=["the birth dates for all drivers","the driver's license numbers","the VINs","a copy of your current policy page","the names of everyone in the house","your mortgage company","when the roof was last replaced","a copy of the registration"];
+const LABEL=["Dates of birth","License numbers","VINs","Current dec page","Household drivers","Mortgage company","Roof age","Registration"];
+
+const $=i=>document.getElementById('qt-'+i),val=i=>$(i).value.trim(),usd=n=>"$"+n.toLocaleString("en-US");
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch{return ""}};
+const copy=async(box,note,say)=>{const t=$(box);try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();document.execCommand("copy")}$(note).textContent=say};
+$("sit").innerHTML=S.map((x,i)=>`<option value="${i}">${x.n}</option>`).join("");
+$("obj").innerHTML='<option value="-1">No</option>'+O.map((x,i)=>`<option value="${i}">${x.n}</option>`).join("");
+$("why").innerHTML=R.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("");
+$("items").innerHTML=LABEL.map((x,i)=>`<label><input type="checkbox" id="qt-item${i}">${x}</label>`).join("");
+
+const isAuto=()=>/auto/.test($("line").value);
+function reasons(){
+  const l=$("line").value,p=+$("pd").value,v=[];
+  if(isAuto()&&p>15000){
+    v.push(`It has ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`I made sure it has ${usd(p)} in property damage. A lot of people only carry the minimum and don't know it.`);
+    if(p>=60000)v.push(`The part I'd look at is the ${usd(p)} in property damage coverage. A new F-150 alone runs about $60,000.`);
+  }
+  if(l==="home"||l==="condo")v.push("I can also look at bundling your auto for the multi-policy discount.");
+  if(l==="renters")v.push("Your landlord's policy doesn't cover your stuff, this does.");
+  return v;
+}
+let pick,edited=false;const seen=[];
+const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),r:n()}};
+const at=(l,x)=>l[Math.floor(x*l.length)];
+function build(p){
+  const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),skip=o&&/^(First|Just|Quote|They)/.test(x.n);
+  const v=(o?o.v:x.v)&&vs.length&&!(o&&/^(Ghost|Missing|Add|Last)/.test(x.n))?at(vs,p.v):"";
+  const m=ITEMS.filter((_,i)=>$("item"+i).checked),miss=!m.length?"a few more details":m.length<3?m.join(" and "):m.slice(0,-1).join(", ")+" and "+m.at(-1);
+  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?");
+  let t=[skip?"":at(x.a,p.a),o?at(o.a,p.oa):"",v,at(asks,p.c)].filter(Boolean).join(" ");
+  t=t.replaceAll("{r}",()=>at(R[+$("why").value].slice(1),p.r)).replaceAll("{b}",()=>at(B[$("add").value],p.r)).replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{m}",miss).replaceAll("{k}","your current company");
+  t=t[0].toUpperCase()+t.slice(1);
+  if(!r&&!/^(I|I'm|I'll|I'd)\b/.test(t))t=t[0].toLowerCase()+t.slice(1);
+  const g=p.h<.6;return (g?"Hey":"Hi")+(n?" "+n:"")+(r?(g?", it's ":", this is ")+r+". ":", ")+t;
+}
+function fresh(){
+  let t;for(let i=0;i<40;i++){pick=roll();t=build(pick);if(!seen.includes(t))break}
+  seen.push(t);if(seen.length>25)seen.shift();
+  edited=false;$("msg").value=t;$("note").textContent="Copy it and send, or click again for a different one.";
+}
+function changed(e){
+  const x=S[+$("sit").value].n;store("fu-rep",val("rep"));
+  $("pdbox").hidden=!isAuto();$("whybox").hidden=x!=="Keep a lead warm";$("addbox").hidden=x!=="Add a bundle";$("items").hidden=x!=="Missing information";
+  if(e&&e.target.id==="qt-sit"&&x==="Add a bundle")$("add").value=$("line").value==="auto"?"home":"auto";
+  if(e&&/qt-(sit|obj)$/.test(e.target.id))return fresh();
+  if(edited)$("note").textContent="Your edits were kept. Click for a new text to use this change.";
+  else $("msg").value=build(pick);
+}
+["cust","rep"].forEach(i=>$(i).addEventListener("input",changed));
+["sit","obj","line","pd","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
+$("msg").addEventListener("input",()=>edited=true);
+$("go").onclick=fresh;$("copy").onclick=()=>copy("msg","note","Copied. Paste it into your text.");
+
+// Welcome texts
+const W={
+auto:(n,p,d)=>`Welcome to Allstate!
+
+For customer service please call 4106653602. When the system asks how it can help you, say the word agent to be directed to our in-house customer service team.
+
+Please watch for an email asking you to log in or download the app to sign your policies. Be sure to enroll in eBill and ePolicy.
+
+Your policy number is ${n}. Today's payment is ${p} and each month moving forward Allstate will send a request to your bank on the ${d}. If you need a few extra days you can suspend a payment on the app or at Allstate.com. This will also give you a 7 day extension on your payment. All bills can be paid on the app or Allstate.com.
+
+Be sure to set up Drivewise. Drivewise is a great discount - you get 10 percent off now and at renewal anywhere from 3 to 15 percent. All drivers on the policy need to participate to be eligible for the maximum discount.
+
+Please send me a copy of the registration as the car needs to be owned or co-owned.`,
+renters:(n,p,d)=>`Your Renters policy number is ${n} and each month moving forward we have your payment set up to come from your bank on the ${d}.`,
+escrow:n=>`Your Home policy number is ${n}. We are going to be sending the invoice to your mortgage company for them to pay. An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`,
+selfpay:n=>`Your Home policy number is ${n}. An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`
+};
+function welcome(){
+  const t=$("type").value;$("paidbox").hidden=t!=="auto";$("datebox").hidden=!/auto|renters/.test(t);
+  $("welcome").value=W[t](val("policy")||"[policy number]",val("paid")||"[amount]",val("date")||"[date]");
+  $("welcome").rows=t==="auto"?9:4;
+  $("wnote").textContent=/\[/.test($("welcome").value)?"Fill in the boxes to replace the [blanks].":"Ready to copy.";
+}
+["policy","paid","date"].forEach(i=>$(i).addEventListener("input",welcome));$("type").addEventListener("change",welcome);
+$("wcopy").onclick=()=>copy("welcome","wnote",/\[/.test($("welcome").value)?"Copied, but it still has [blanks] to fill in.":"Copied. Paste it into your text.");
+
+$("rep").value=store("fu-rep");pick=roll();changed();fresh();welcome();
+}
 </script>
 </body>
 </html>

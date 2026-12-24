@@ -1330,12 +1330,15 @@
 
   <div class="qt">
     <h3>Welcome texts</h3>
-    <p>Send right after you bind the policy.</p>
+    <p>One complete text for everything they bought. Send it right after you bind.</p>
     <div class="qt-grid">
-      <label>Policy type<select id="qt-type"><option value="auto">Auto</option><option value="renters">Renters</option><option value="escrow">Home, paid by escrow</option><option value="selfpay">Home, self-pay</option></select></label>
-      <label>Policy number<input type="text" id="qt-policy" autocomplete="off"></label>
+      <label>Policy type<select id="qt-type"><option value="auto">Auto monoline</option><option value="home">Home monoline</option><option value="auto home">Auto and home</option><option value="auto renters">Auto and renters</option></select></label>
+      <label><span id="qt-pollabel">Policy number</span><input type="text" id="qt-policy" autocomplete="off"></label>
+      <label id="qt-pol2box"><span id="qt-pol2label"></span><input type="text" id="qt-pol2" autocomplete="off"></label>
       <label id="qt-paidbox">Today's payment<input type="text" id="qt-paid" autocomplete="off" placeholder="$180"></label>
       <label id="qt-datebox">Monthly payment date<input type="text" id="qt-date" autocomplete="off" placeholder="5th"></label>
+      <label id="qt-homebox">Who pays the home policy<select id="qt-homepay"><option value="escrow">Mortgage company (escrow)</option><option value="self">Customer (self-pay)</option></select></label>
+      <label id="qt-date2box">Renters payment date, if different<input type="text" id="qt-date2" autocomplete="off"></label>
     </div>
     <textarea id="qt-welcome" rows="9" aria-label="Welcome text, editable"></textarea>
     <div class="qt-row"><span id="qt-wnote" role="status"></span><button class="qt-copy" id="qt-wcopy">Copy</button></div>
@@ -1349,10 +1352,12 @@
       <label>Salesperson's name<input type="text" id="qt-rep" autocomplete="off"></label>
       <label>What's going on?<select id="qt-sit"></select></label>
       <label>Did they give an objection?<select id="qt-obj"></select></label>
-      <label>What was quoted<select id="qt-line"><option value="auto">Auto</option><option value="home and auto">Home and auto</option><option value="home">Home</option><option value="renters">Renters</option><option value="condo">Condo</option><option value="life">Life</option></select></label>
+      <label>What was quoted<select id="qt-line"><option value="auto">Auto monoline</option><option value="home">Home monoline</option><option value="auto and home">Auto and home</option><option value="auto and renters">Auto and renters</option></select></label>
       <label id="qt-pdbox">Property damage we quoted<select id="qt-pd"><option value="300000">$300,000</option><option value="100000">$100,000</option><option value="50000">$50,000</option><option value="15000">$15,000 (Maryland minimum)</option></select></label>
+      <label>How much we're saving them<input type="text" id="qt-save" inputmode="decimal" autocomplete="off" placeholder="Leave blank if none"></label>
+      <label>Savings are per<select id="qt-per"><option value="a month">Month</option><option value="every 6 months">6 months</option><option value="a year">Year</option></select></label>
       <label id="qt-whybox" hidden>Reason to reach back out<select id="qt-why"></select></label>
-      <label id="qt-addbox" hidden>What to add<select id="qt-add"><option value="home">Home</option><option value="auto">Auto</option><option value="renters">Renters</option></select></label>
+      <label id="qt-addbox" hidden>What to add<select id="qt-add"></select></label>
     </div>
     <div id="qt-items" class="qt-items" hidden></div>
     <button class="qt-go" id="qt-go">Get a new text</button>
@@ -1701,66 +1706,83 @@ function reasons(){
     v.push(`It has ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`I made sure it has ${usd(p)} in property damage. A lot of people only carry the minimum and don't know it.`);
     if(p>=60000)v.push(`The part I'd look at is the ${usd(p)} in property damage coverage. A new F-150 alone runs about $60,000.`);
   }
-  if(l==="home"||l==="condo")v.push("I can also look at bundling your auto for the multi-policy discount.");
-  if(l==="renters")v.push("Your landlord's policy doesn't cover your stuff, this does.");
+  if(l==="home")v.push("I can also look at bundling your auto for the multi-policy discount.");
+  if(l==="auto and renters")v.push("The renters covers your stuff too, your landlord's policy doesn't.");
   return v;
+}
+// Savings: 0 when the box is blank or isn't a number
+const saving=()=>{const n=+val("save").replace(/[$,\s]/g,"");return n>0?n:0};
+const NOSAVE={sit:/^(Missing|Add)/,obj:/^(It's more|I didn't|I'm not int|Bad exp)/};
+const useSaving=()=>saving()&&!NOSAVE.sit.test(S[+$("sit").value].n)&&!NOSAVE.obj.test(O[+$("obj").value]?.n||"");
+function savings(){
+  const n=saving(),a="$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" "+$("per").value,p=+$("pd").value;
+  if(isAuto()&&p>15000)return [`It saves you ${a}, and it has ${usd(p)} in property damage.`,`You'd be saving ${a} and you'd have ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`You'd pay ${a} less than you do now, with ${usd(p)} in property damage.`,`We got you ${a} in savings, and I made sure it has ${usd(p)} in property damage.`];
+  return [`It saves you ${a}.`,`You'd be saving ${a}.`,`You'd pay ${a} less than you do now.`,`We got you ${a} in savings.`];
 }
 let pick,edited=false;const seen=[];
 const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),r:n()}};
 const at=(l,x)=>l[Math.floor(x*l.length)];
 function build(p){
   const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),skip=o&&/^(First|Just|Quote|They)/.test(x.n);
-  const v=(o?o.v:x.v)&&vs.length&&!(o&&/^(Ghost|Missing|Add|Last)/.test(x.n))?at(vs,p.v):"";
+  const sv=useSaving(),v=sv?at(savings(),p.v):(o?o.v:x.v)&&vs.length&&!(o&&/^(Ghost|Missing|Add|Last)/.test(x.n))?at(vs,p.v):"";
   const m=ITEMS.filter((_,i)=>$("item"+i).checked),miss=!m.length?"a few more details":m.length<3?m.join(" and "):m.slice(0,-1).join(", ")+" and "+m.at(-1);
-  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?");
+  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?"&&!(sv&&/pricea|paying now|charging you|price come out|price land|Did it go up|Is it the price|fresh numbers|run it again/.test(c)));
   let t=[skip?"":at(x.a,p.a),o?at(o.a,p.oa):"",v,at(asks,p.c)].filter(Boolean).join(" ");
   t=t.replaceAll("{r}",()=>at(R[+$("why").value].slice(1),p.r)).replaceAll("{b}",()=>at(B[$("add").value],p.r)).replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{m}",miss).replaceAll("{k}","your current company");
   t=t[0].toUpperCase()+t.slice(1);
   if(!r&&!/^(I|I'm|I'll|I'd)\b/.test(t))t=t[0].toLowerCase()+t.slice(1);
   const g=p.h<.6;return (g?"Hey":"Hi")+(n?" "+n:"")+(r?(g?", it's ":", this is ")+r+". ":", ")+t;
 }
+const hint=()=>val("save")&&!saving()?"Savings needs to be a number, like 40.":saving()&&!useSaving()?"Savings left out, since it doesn't fit this kind of text.":"Copy it and send, or click again for a different one.";
 function fresh(){
   let t;for(let i=0;i<40;i++){pick=roll();t=build(pick);if(!seen.includes(t))break}
   seen.push(t);if(seen.length>25)seen.shift();
-  edited=false;$("msg").value=t;$("note").textContent="Copy it and send, or click again for a different one.";
+  edited=false;$("msg").value=t;$("note").textContent=hint();
 }
+const ADDS={auto:[["home","Home"],["renters","Renters"]],home:[["auto","Auto"]]};
+let last="";
 function changed(e){
+  // A quote that's already bundled has nothing left to add.
+  const l=$("line").value,b=S.findIndex(x=>x.n==="Add a bundle"),had=$("add").value;
+  $("sit").options[b].disabled=!ADDS[l];if(!ADDS[l]&&+$("sit").value===b)$("sit").value=S.findIndex(x=>x.n==="Quote follow-up");
+  $("add").innerHTML=(ADDS[l]||ADDS.auto).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
+  if([...$("add").options].some(x=>x.value===had))$("add").value=had;
   const x=S[+$("sit").value].n;store("fu-rep",val("rep"));
   $("pdbox").hidden=!isAuto();$("whybox").hidden=x!=="Keep a lead warm";$("addbox").hidden=x!=="Add a bundle";$("items").hidden=x!=="Missing information";
-  if(e&&e.target.id==="qt-sit"&&x==="Add a bundle")$("add").value=$("line").value==="auto"?"home":"auto";
   if(e&&/qt-(sit|obj)$/.test(e.target.id))return fresh();
   if(edited)$("note").textContent="Your edits were kept. Click for a new text to use this change.";
-  else $("msg").value=build(pick);
+  else{$("msg").value=build(pick);$("note").textContent=hint()}
 }
-["cust","rep"].forEach(i=>$(i).addEventListener("input",changed));
-["sit","obj","line","pd","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
+["cust","rep","save"].forEach(i=>$(i).addEventListener("input",changed));
+// New customer: clear the savings so the last person's number isn't sent to someone else.
+$("cust").addEventListener("change",()=>{const n=val("cust");if(last&&n!==last&&val("save")){$("save").value="";changed();$("note").textContent="New customer, so I cleared the savings."}last=n});
+["sit","obj","line","pd","per","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
 $("msg").addEventListener("input",()=>edited=true);
 $("go").onclick=fresh;$("copy").onclick=()=>copy("msg","note","Copied. Paste it into your text.");
 
 // Welcome texts
-const W={
-auto:(n,p,d)=>`Welcome to Allstate!
-
-For customer service please call 4106653602. When the system asks how it can help you, say the word agent to be directed to our in-house customer service team.
-
-Please watch for an email asking you to log in or download the app to sign your policies. Be sure to enroll in eBill and ePolicy.
-
-Your policy number is ${n}. Today's payment is ${p} and each month moving forward Allstate will send a request to your bank on the ${d}. If you need a few extra days you can suspend a payment on the app or at Allstate.com. This will also give you a 7 day extension on your payment. All bills can be paid on the app or Allstate.com.
-
-Be sure to set up Drivewise. Drivewise is a great discount - you get 10 percent off now and at renewal anywhere from 3 to 15 percent. All drivers on the policy need to participate to be eligible for the maximum discount.
-
-Please send me a copy of the registration as the car needs to be owned or co-owned.`,
-renters:(n,p,d)=>`Your Renters policy number is ${n} and each month moving forward we have your payment set up to come from your bank on the ${d}.`,
-escrow:n=>`Your Home policy number is ${n}. We are going to be sending the invoice to your mortgage company for them to pay. An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`,
-selfpay:n=>`Your Home policy number is ${n}. An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`
-};
+function welcomeText(){
+  const [t,t2]=$("type").value.split(" "),home=t==="home"||t2==="home",auto=t==="auto",date=val("date")||"[date]";
+  const homeNo=(auto?val("pol2"):val("policy"))||"[home policy number]";
+  return [
+"Welcome to Allstate!",
+"For customer service please call 4106653602. When the system asks how it can help you, say the word agent to be directed to our in-house customer service team.",
+"Please watch for an email asking you to log in or download the app to sign your policies. Be sure to enroll in eBill and ePolicy.",
+auto&&`Your ${t2?"Auto ":""}policy number is ${val("policy")||(t2?"[auto policy number]":"[policy number]")}. Today's payment is ${val("paid")||"[amount]"} and each month moving forward Allstate will send a request to your bank on the ${date}. If you need a few extra days you can suspend a payment on the app or at Allstate.com. This will also give you a 7 day extension on your payment. All bills can be paid on the app or Allstate.com.`,
+t2==="renters"&&`Your Renters policy number is ${val("pol2")||"[renters policy number]"} and each month moving forward we have your payment set up to come from your bank on the ${val("date2")||date}.`,
+home&&`Your Home policy number is ${homeNo}. ${$("homepay").value==="escrow"?"We are going to be sending the invoice to your mortgage company for them to pay. ":""}An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`,
+auto&&"Be sure to set up Drivewise. Drivewise is a great discount - you get 10 percent off now and at renewal anywhere from 3 to 15 percent. All drivers on the policy need to participate to be eligible for the maximum discount.",
+auto&&"Please send me a copy of the registration as the car needs to be owned or co-owned."
+  ].filter(Boolean).join("\n\n");
+}
 function welcome(){
-  const t=$("type").value;$("paidbox").hidden=t!=="auto";$("datebox").hidden=!/auto|renters/.test(t);
-  $("welcome").value=W[t](val("policy")||"[policy number]",val("paid")||"[amount]",val("date")||"[date]");
-  $("welcome").rows=t==="auto"?9:4;
+  const [t,t2]=$("type").value.split(" "),auto=t==="auto",two=t2==="renters"?"Renters":t2?"Home":"";
+  $("paidbox").hidden=$("datebox").hidden=!auto;$("date2box").hidden=t2!=="renters";$("pol2box").hidden=!two;$("homebox").hidden=auto&&t2!=="home";
+  $("pollabel").textContent=two?"Auto policy number":"Policy number";$("pol2label").textContent=two+" policy number";
+  $("welcome").value=welcomeText();$("welcome").rows=12;
   $("wnote").textContent=/\[/.test($("welcome").value)?"Fill in the boxes to replace the [blanks].":"Ready to copy.";
 }
-["policy","paid","date"].forEach(i=>$(i).addEventListener("input",welcome));$("type").addEventListener("change",welcome);
+["policy","paid","date","pol2","date2"].forEach(i=>$(i).addEventListener("input",welcome));["type","homepay"].forEach(i=>$(i).addEventListener("change",welcome));
 $("wcopy").onclick=()=>copy("welcome","wnote",/\[/.test($("welcome").value)?"Copied, but it still has [blanks] to fill in.":"Copied. Paste it into your text.");
 
 $("rep").value=store("fu-rep");pick=roll();changed();fresh();welcome();

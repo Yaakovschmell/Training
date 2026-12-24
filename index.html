@@ -1221,9 +1221,6 @@
 #welcome-text .qt label{display:block;font-size:14px;font-weight:600;color:var(--text-dark)}
 #welcome-text .qt input[type=text],#welcome-text .qt select{display:block;width:100%;height:46px;margin-top:5px;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;background:var(--cream);color:var(--text-dark);font:400 16px var(--body)}
 #welcome-text .qt [hidden]{display:none}
-#welcome-text .qt-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-#welcome-text .qt-items label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;font-weight:400;cursor:pointer}
-#welcome-text .qt-items input{width:17px;height:17px;accent-color:var(--gold)}
 #welcome-text .qt textarea{display:block;width:100%;margin-top:16px;padding:16px 18px;border:0;border-radius:18px 18px 18px 4px;background:var(--cream);color:var(--text-dark);font:400 17px/1.5 var(--body);resize:vertical;field-sizing:content;min-height:110px}
 #welcome-text .qt-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:var(--text-mid)}
 #welcome-text .qt button{min-height:46px;border:0;border-radius:8px;font:600 16px var(--body);cursor:pointer;padding:0 26px}
@@ -1259,13 +1256,10 @@
       <label>What's going on?<select id="qt-sit"></select></label>
       <label>Did they give an objection?<select id="qt-obj"></select></label>
       <label>What was quoted<select id="qt-line"><option value="auto">Auto monoline</option><option value="home">Home monoline</option><option value="auto and home">Auto and home</option><option value="auto and renters">Auto and renters</option></select></label>
-      <label id="qt-pdbox">Property damage we quoted<select id="qt-pd"><option value="300000">$300,000</option><option value="100000">$100,000</option><option value="50000">$50,000</option><option value="15000">$15,000 (Maryland minimum)</option></select></label>
+      <label id="qt-pdbox">Property damage we quoted<select id="qt-pd"><option value="300000">$300,000</option><option value="100000">$100,000</option><option value="50000">$50,000</option><option value="15000">$15,000 (Maryland minimum)</option><option value="0">N/A</option></select></label>
       <label>How much we're saving them<input type="text" id="qt-save" inputmode="decimal" autocomplete="off" placeholder="Leave blank if none"></label>
       <label>Savings are per<select id="qt-per"><option value="a month">Month</option><option value="every 6 months">6 months</option><option value="a year">Year</option></select></label>
-      <label id="qt-whybox" hidden>Reason to reach back out<select id="qt-why"></select></label>
-      <label id="qt-addbox" hidden>What to add<select id="qt-add"></select></label>
     </div>
-    <div id="qt-items" class="qt-items" hidden></div>
     <button class="qt-go" id="qt-go">Get a new text</button>
     <textarea id="qt-msg" rows="4" aria-label="Follow-up text, editable"></textarea>
     <div class="qt-row"><span id="qt-note" role="status"></span><button class="qt-copy" id="qt-copy">Copy</button></div>
@@ -1503,36 +1497,18 @@
 <script>
 /* ══════════ TEXT TEMPLATES TOOL ══════════
    Edit any line below to change the wording. a = openers, c = closing questions.
-   {q} = "auto quote", {m} = what's missing, {src} = how we have their info, {k} = their company */
+   {q} = "auto quote", {src} = how we have their info, {k} = their company */
 {
 const S=[
-{n:"First touch",v:0,
- a:["{src}, so I wanted to introduce myself.","{src} and I'm the one working on it.","{src}. Most of it is ready to go.","{src}, figured a text might be easier than a call.","{src}, and I didn't want to leave you hanging.","{src}. I'm local and I'd be the one taking care of it."],
- c:["Is this still something you're looking for?","Who do you have your insurance with now?","Got a couple minutes today, or is tomorrow better?","Ok if I ask you two quick questions to finish it?","What made you start looking?","What are you hoping to change about what you have now?","Better to text or call?"]},
-{n:"Just sent the quote",v:1,
- a:["Just sent your {q} over.","Your {q} is on its way to you.","Good talking to you, I just sent that {q}.","Ok, your {q} is sent.","You should have your {q} now.","Got your {q} finished and sent it to you.","{q} is in your hands now, take your time with it."],
- c:["Let me know you got it?","What day works best to get it started?","When's a good time to go over it?","Any questions on it so far?","Did it come through ok?","Want to go through it together tomorrow?","If you don't see it check your spam, ok?","Does everything look right to you?"]},
 {n:"Quote follow-up",v:1,
  a:["Checking in on that {q} I sent you.","Did you get a chance to look at your {q}?","Wanted to see where your head's at on the {q}.","Been meaning to check in on your {q}.","Had your {q} open today and thought of you.","Any thoughts on that {q}?","Still have your {q} here.","Wanted to follow up on your {q} while it's on my mind.","Wondering if you got to look over the {q}."],
  c:["What day works best to get it set up?","Anything you want me to change on it?","What questions do you have for me?","Is there anything holding you back?","Is there a better day this week to get it going?","What'd you think?","Want to go over it for five minutes?","How does it compare to what you have now?","Where are you at with it?"]},
-{n:"They gave an objection",v:1,
- a:["Been thinking about what you told me on the {q}.","Wanted to come back to what you said about the {q}.","Appreciate you being straight with me on the {q}.","I looked back over your {q} after we talked.","Wanted to make sure I heard you right on the {q}.","Still thinking about our talk on the {q}."],
- c:["Is that the main thing, or is there something else too?","What would need to change for it to work for you?","Mind if I ask what's holding you up the most?","Can I take one more look at it for you?","If we fix that part, are you good to go?","What would make this an easy yes?","Is it the price, the coverage, or the timing?"]},
 {n:"Ghosted",v:0,
  a:["Haven't heard back on your {q}, so figured I'd try you again.","Think we lost touch on that {q}.","I know things get busy, just bumping your {q} back up.","Not sure if you saw my last text about the {q}.","It's been a minute since we talked about your {q}.","Not trying to bug you about the {q}.","Came across your {q} again today.","Figured I'd check if you're still thinking about that {q}.","Still have your {q} sitting here."],
  c:["Still looking, or did you get it taken care of?","If it's a no that's totally fine, just let me know.","Did something about it not sit right?","Should I check back later on?","Just bad timing?","Did you end up going with someone else?","Want me to keep it open for you?","Even a quick no helps me out.","Is this still on your list?"]},
-{n:"Keep a lead warm",v:0,
- a:["{r}"],
- c:["Want me to run it again?","Worth another look?","Good time to talk this week?","Should I pull up fresh numbers for you?","Got a few minutes for me to check?","Want me to see where the price lands now?","Anything else change since we talked?","Is it a good time to look at it again?"]},
-{n:"Missing information",v:0,
- a:["I'm working on your {q} and just need {m}.","Almost done with your {q}, only thing I'm missing is {m}.","Got most of your {q} done, still need {m}.","Can you get me {m} for your {q}?","Quick thing on your {q}, I still need {m}.","The only thing holding up your {q} is {m}.","I can finish your {q} once I have {m}."],
- c:["Can you send that over when you get a sec?","If it's easier just call me and we'll knock it out.","Not sure where to find it? I can help.","Think you could grab that today?","Do you have that handy?","Want to do it over the phone real quick?","No rush, whenever you get a minute.","Would tonight or tomorrow be easier?"]},
-{n:"Add a bundle",v:0,
- a:["{b}"],
- c:["Want me to include it so you can see both numbers?","Ok if I run it? I can always take it off.","Worth a look?","Want to see what it does to the price?","Want to look at them side by side?","Any reason not to check?","Should I go ahead and run it?","Mind if I put the numbers together?"]},
-{n:"Last follow-up",v:0,
- a:["This'll be my last text about your {q}.","I'll leave you alone on the {q} after this one.","Haven't been able to catch you on the {q}, so I'm going to close it out.","I don't want to keep filling up your phone about the {q}, so this is it from me.","Going to close out your {q} on my end.","Seems like now's not the right time for the {q}."],
- c:["Want me to keep it open instead?","Ok if I check in before your next renewal?","If anything changes you've got my number.","Any reason to keep it open?","Just reply open if you want me to hang on to it.","Thanks either way for letting me quote it.","Anything I can answer before I do?"]}
+{n:"First touch",v:0,
+ a:["{src}, so I wanted to introduce myself.","{src} and I'm the one working on it.","{src}. Most of it is ready to go.","{src}, figured a text might be easier than a call.","{src}, and I didn't want to leave you hanging.","{src}. I'm local and I'd be the one taking care of it."],
+ c:["Is this still something you're looking for?","Who do you have your insurance with now?","Got a couple minutes today, or is tomorrow better?","Ok if I ask you two quick questions to finish it?","What made you start looking?","What are you hoping to change about what you have now?","Better to text or call?"]}
 ];
 const O=[
 {n:"It's more than I pay now",v:1,
@@ -1581,30 +1557,15 @@ const O=[
  a:["Nice, you must've shopped around.","That's great, sounds like a good rate.","Good for you, that's not easy to find.","If it's that good I'd hang on to it."],
  c:["What are they charging you a month?","Did it go up at the last renewal?","{pdq}","When does it renew?","Want me to at least check that the coverage matches?","How long have you been with them?"]}
 ];
-const R=[
-["Renewal coming up","Your renewal should be coming up, so I thought of you.","Isn't your renewal around now?","Before you renew, let me take another look for you.","Renewal time is usually when prices change, so I wanted to check in."],
-["Claim about to age off","That claim on your record should be close to aging off, and that could change your price.","Remember that claim that was hurting your rate? It should be about old enough to stop counting.","I made a note to check back when your claim got older."],
-["Birthday coming up","Your birthday's coming up, and sometimes that changes the rate.","Happy almost birthday! It might be worth running your numbers again.","I made a note that your birthday was coming up, and age can change the price."],
-["New vehicle","Heard you've got a new vehicle, so your numbers may look different now.","Congrats on the new ride! Your old numbers won't match it.","With a new vehicle in the mix I'd want to redo your {q}."],
-["Start date we set","The start date we set is coming up, so I wanted to make sure you're all good.","We're getting close to the date we picked to start your policy.","Your start date is almost here, and I have it on my calendar."],
-["Just checking back","It's been a while since we looked at your {q}, so I wanted to check back in.","Been a while! Your {q} came to mind.","Going through my notes and saw we never finished your {q}."]
-];
-const B={
-home:["Since we did your {q}, I can run your home too. Bundling gets you the multi-policy discount, and that's the biggest one on auto.","Quick question while I have your {q} open, when was the roof last replaced? I'd like to run a home quote with it for the multi-policy discount.","Do you own your place? If so I can quote it with the auto and see what the bundle does.","I didn't get to your home when we did the {q}. Putting them together gets you the multi-policy discount."],
-auto:["Now that your {q} is done, I'd like to look at your cars too. Bundling gets you the multi-policy discount, and a lot of people find out their property damage limit is low.","Who do you have your cars with? I can bundle them with your {q} for the multi-policy discount.","We never looked at your cars. Putting auto with your {q} gets you the multi-policy discount.","What are you driving these days? I can quote it along with your {q} and see what the bundle does."],
-renters:["Since you're renting, I can add renters to your {q}. Your landlord's policy doesn't cover your stuff, and it gets you the multi-policy discount.","A lot of people think the landlord's policy covers their things, but it doesn't. I can add renters to your {q} and get you the multi-policy discount.","Do you have renters insurance? If not I can put it with your {q} for the multi-policy discount.","Quick thought on your {q}, adding renters covers your stuff and gets you the multi-policy discount."]
-};
-const ITEMS=["the birth dates for all drivers","the driver's license numbers","the VINs","a copy of your current policy page","the names of everyone in the house","your mortgage company","when the roof was last replaced","a copy of the registration"];
-const LABEL=["Dates of birth","License numbers","VINs","Current dec page","Household drivers","Mortgage company","Roof age","Registration"];
 
 const $=i=>document.getElementById('qt-'+i),val=i=>$(i).value.trim(),usd=n=>"$"+n.toLocaleString("en-US");
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch{return ""}};
 const copy=async(box,note,say)=>{const t=$(box);try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();document.execCommand("copy")}$(note).textContent=say};
 $("sit").innerHTML=S.map((x,i)=>`<option value="${i}">${x.n}</option>`).join("");
 $("obj").innerHTML='<option value="-1">No</option>'+O.map((x,i)=>`<option value="${i}">${x.n}</option>`).join("");
-$("why").innerHTML=R.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("");
-$("items").innerHTML=LABEL.map((x,i)=>`<label><input type="checkbox" id="qt-item${i}">${x}</label>`).join("");
 
+// N/A keeps property damage out of the text completely
+const noPd=()=>!isAuto()||$("pd").value==="0";
 const isAuto=()=>/auto/.test($("line").value);
 function reasons(){
   const l=$("line").value,p=+$("pd").value,v=[];
@@ -1618,23 +1579,22 @@ function reasons(){
 }
 // Savings: 0 when the box is blank or isn't a number
 const saving=()=>{const n=+val("save").replace(/[$,\s]/g,"");return n>0?n:0};
-const NOSAVE={sit:/^(Missing|Add)/,obj:/^(It's more|I didn't|I'm not int|Bad exp)/};
-const useSaving=()=>saving()&&!NOSAVE.sit.test(S[+$("sit").value].n)&&!NOSAVE.obj.test(O[+$("obj").value]?.n||"");
+const NOSAVE=/^(It's more|I didn't|I'm not int|Bad exp)/;
+const useSaving=()=>saving()&&!NOSAVE.test(O[+$("obj").value]?.n||"");
 function savings(){
   const n=saving(),a="$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" "+$("per").value,p=+$("pd").value;
   if(isAuto()&&p>15000)return [`It saves you ${a}, and it has ${usd(p)} in property damage.`,`You'd be saving ${a} and you'd have ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`You'd pay ${a} less than you do now, with ${usd(p)} in property damage.`,`We got you ${a} in savings, and I made sure it has ${usd(p)} in property damage.`];
   return [`It saves you ${a}.`,`You'd be saving ${a}.`,`You'd pay ${a} less than you do now.`,`We got you ${a} in savings.`];
 }
 let pick,edited=false;const seen=[];
-const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),r:n(),w:n()}};
+const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),w:n()}};
 const at=(l,x)=>l[Math.floor(x*l.length)];
 function build(p){
-  const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),skip=o&&/^(First|Just|Quote|They)/.test(x.n);
-  const sv=useSaving(),v=sv?at(savings(),p.v):(o?o.v:x.v)&&vs.length&&!(o&&/^(Ghost|Missing|Add|Last)/.test(x.n))?at(vs,p.v):"";
-  const m=ITEMS.filter((_,i)=>$("item"+i).checked),miss=!m.length?"a few more details":m.length<3?m.join(" and "):m.slice(0,-1).join(", ")+" and "+m.at(-1);
-  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?"&&!(sv&&/pricea|paying now|charging you|price come out|price land|Did it go up|Is it the price|fresh numbers|run it again/.test(c)));
+  const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),ghost=x.n==="Ghosted",skip=o&&!ghost;
+  const sv=useSaving(),v=sv?at(savings(),p.v):(o?o.v:x.v)&&vs.length&&!(o&&ghost)?at(vs,p.v):"";
+  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?"&&!(noPd()&&/property damage/.test(c))&&!(sv&&/pricea|paying now|charging you|price come out|price land|Did it go up|Is it the price|fresh numbers|run it again/.test(c)));
   let t=[skip?"":at(x.a,p.a),o?at(o.a,p.oa):"",v,at(asks,p.c)].filter(Boolean).join(" ");
-  t=t.replaceAll("{r}",()=>at(R[+$("why").value].slice(1),p.r)).replaceAll("{b}",()=>at(B[$("add").value],p.r)).replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{m}",miss).replaceAll("{k}","your current company");
+  t=t.replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>noPd()?"Do you know when it was last reviewed?":isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{k}","your current company");
   t=t[0].toUpperCase()+t.slice(1);
   const g=p.h<.6,who=(r||"your agent")+" with "+$("co").value;
   return (g?"Hey":"Hi")+(n?" "+n:"")+(g?", it's ":", this is ")+who+". "+at(WISH,p.w)+" "+t;
@@ -1647,16 +1607,10 @@ function fresh(){
 }
 // Every follow-up text gets one of these right after the intro.
 const WISH=["Hope all is well.","I hope all is well.","Hope you're doing well.","Hope everything's going well.","Hope all is well with you.","Hope your week's going well.","Hope you and the family are doing well.","Hope things are good on your end.","Hope you've been well.","Hope your day's going good."];
-const ADDS={auto:[["home","Home"],["renters","Renters"]],home:[["auto","Auto"]]};
 let last="";
 function changed(e){
-  // A quote that's already bundled has nothing left to add.
-  const l=$("line").value,b=S.findIndex(x=>x.n==="Add a bundle"),had=$("add").value;
-  $("sit").options[b].disabled=!ADDS[l];if(!ADDS[l]&&+$("sit").value===b)$("sit").value=S.findIndex(x=>x.n==="Quote follow-up");
-  $("add").innerHTML=(ADDS[l]||ADDS.auto).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
-  if([...$("add").options].some(x=>x.value===had))$("add").value=had;
-  const x=S[+$("sit").value].n;store("fu-co",$("co").value);
-  $("pdbox").hidden=!isAuto();$("whybox").hidden=x!=="Keep a lead warm";$("addbox").hidden=x!=="Add a bundle";$("items").hidden=x!=="Missing information";
+  store("fu-co",$("co").value);
+  $("pdbox").hidden=!isAuto();
   if(e&&/qt-(sit|obj)$/.test(e.target.id))return fresh();
   if(edited)$("note").textContent="Your edits were kept. Click for a new text to use this change.";
   else{$("msg").value=build(pick);$("note").textContent=hint()}
@@ -1664,7 +1618,7 @@ function changed(e){
 ["cust","rep","save"].forEach(i=>$(i).addEventListener("input",changed));
 // New customer: clear the savings so the last person's number isn't sent to someone else.
 $("cust").addEventListener("change",()=>{const n=val("cust");if(last&&n!==last&&val("save")){$("save").value="";changed();$("note").textContent="New customer, so I cleared the savings."}last=n});
-["sit","obj","line","co","pd","per","why","add",...ITEMS.map((_,i)=>"item"+i)].forEach(i=>$(i).addEventListener("change",changed));
+["sit","obj","line","co","pd","per"].forEach(i=>$(i).addEventListener("change",changed));
 $("msg").addEventListener("input",()=>edited=true);
 $("go").onclick=fresh;$("copy").onclick=()=>copy("msg","note","Copied. Paste it into your text.");
 

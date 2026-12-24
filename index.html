@@ -1496,66 +1496,84 @@
 </script>
 <script>
 /* ══════════ TEXT TEMPLATES TOOL ══════════
-   Edit any line below to change the wording. a = openers, c = closing questions.
+   Edit any line below to change the wording. a = openers, c = closing questions, z = used on a last text.
    {q} = "auto quote", {src} = how we have their info, {k} = their company */
 {
 const S=[
 {n:"Quote follow-up",v:1,
- a:["Checking in on that {q} I sent you.","Did you get a chance to look at your {q}?","Wanted to see where your head's at on the {q}.","Been meaning to check in on your {q}.","Had your {q} open today and thought of you.","Any thoughts on that {q}?","Still have your {q} here.","Wanted to follow up on your {q} while it's on my mind.","Wondering if you got to look over the {q}."],
- c:["What day works best to get it set up?","Anything you want me to change on it?","What questions do you have for me?","Is there anything holding you back?","Is there a better day this week to get it going?","What'd you think?","Want to go over it for five minutes?","How does it compare to what you have now?","Where are you at with it?"]},
+ a:["Checking in on that {q} I sent you.", "Did you get a chance to look at your {q}?", "Wanted to see where your head's at on the {q}.", "Been meaning to check in on your {q}.", "Had your {q} open today and thought of you.", "Any thoughts on that {q}?", "Still have your {q} here.", "Wanted to follow up on your {q} while it's on my mind.", "Wondering if you got to look over the {q}.", "Just following up on the {q}.", "Wanted to see if you had any questions on the {q}.", "Checking to see how you're feeling about the {q}.", "Your {q} is still ready whenever you are.", "Figured I'd check in and see what you thought of the {q}.", "Quick follow up on your {q}.", "Wanted to touch on that {q} real quick.", "Did the {q} make sense when you looked it over?", "Have you had a minute to go through the {q}?", "Seeing if you had a chance to read through that {q}.", "I wanted to make sure your {q} didn't get lost in the shuffle.", "Texting you about the {q} we put together.", "Curious what you thought about the {q}.", "How'd that {q} look to you?", "Just seeing where we stand on your {q}.", "I've got your {q} pulled up and wanted to check in.", "Wanted to see if the {q} is what you were looking for.", "Any news on your end about the {q}?", "Seeing if you're ready to move on that {q}."],
+ c:["What day works best to get it set up?", "Anything you want me to change on it?", "What questions do you have for me?", "Is there anything holding you back?", "Is there a better day this week to get it going?", "What'd you think?", "Want to go over it for five minutes?", "How does it compare to what you have now?", "Where are you at with it?", "Anything I can clear up for you?", "Want to get it started this week?", "Is there anything you'd want to add or take off?", "Did anything on there surprise you?", "Are you leaning one way or the other?", "When's a good time to give you a quick call?", "Do you want to go ahead with it?", "Is there anything you didn't like about it?", "Can I answer anything for you?", "What would you like to do?", "Does it look like what you wanted?", "Ready to get it going?", "Would a quick call help?", "Want me to walk you through it?", "Is now a good time to talk about it?", "Do you have what you need to decide?", "What's the next step on your end?", "Are we good to get this one done?", "Got a minute to talk it over?", "Should we pick a start date?"]},
 {n:"Ghosted",v:0,
- a:["Haven't heard back on your {q}, so figured I'd try you again.","Think we lost touch on that {q}.","I know things get busy, just bumping your {q} back up.","Not sure if you saw my last text about the {q}.","It's been a minute since we talked about your {q}.","Not trying to bug you about the {q}.","Came across your {q} again today.","Figured I'd check if you're still thinking about that {q}.","Still have your {q} sitting here."],
- c:["Still looking, or did you get it taken care of?","If it's a no that's totally fine, just let me know.","Did something about it not sit right?","Should I check back later on?","Just bad timing?","Did you end up going with someone else?","Want me to keep it open for you?","Even a quick no helps me out.","Is this still on your list?"]},
+ a:["Haven't heard back on your {q}, so figured I'd try you again.", "Think we lost touch on that {q}.", "I know things get busy, just bumping your {q} back up.", "Not sure if you saw my last text about the {q}.", "It's been a minute since we talked about your {q}.", "Not trying to bug you about the {q}.", "Came across your {q} again today.", "Figured I'd check if you're still thinking about that {q}.", "Still have your {q} sitting here.", "Haven't been able to reach you about the {q}.", "Trying you one more time on the {q}.", "I know you're probably busy, but I didn't want to forget about your {q}.", "Haven't heard from you on the {q} in a bit.", "Your {q} is still open on my end.", "I never heard back about the {q}, so I figured I'd ask.", "Wanted to see if you still need that {q}.", "I'm guessing life got in the way on that {q}.", "Following up again on your {q}.", "Not sure where we left off on your {q}.", "My texts might be getting buried, so I'm trying again on the {q}.", "You were on my list today for the {q}.", "Bringing that {q} back up in case you still need it.", "I don't want to assume you're not interested in the {q}.", "Seeing if you're still out there on that {q}.", "I was cleaning up my list and saw your {q}.", "We never got to finish up on your {q}.", "I realize we haven't connected on the {q} yet.", "Still holding on to your {q} for you.", "Wanted to give that {q} one more try."],
+ c:["Still looking, or did you get it taken care of?", "If it's a no that's totally fine, just let me know.", "Did something about it not sit right?", "Should I check back later on?", "Just bad timing?", "Did you end up going with someone else?", "Want me to keep it open for you?", "Even a quick no helps me out.", "Is this still on your list?", "Are you still looking?", "Should I keep it open or close it?", "Do you still need it?", "Is there a better time to catch you?", "Would you rather I check back next month?", "Are you all set, or do you still want to look at it?", "Did something change?", "Still want me to help with it?", "Yes or no is fine, whatever's easier.", "Can you let me know either way?", "Was it the price?", "Do you want me to leave it alone for now?", "What happened, did you find something better?", "Is it a not right now, or a no?", "Want to pick it back up?", "Any interest in taking another look?", "Is it worth talking about again?", "Where'd you land on it?", "Were you able to get covered?", "Am I catching you at a bad time?"]},
 {n:"First touch",v:0,
- a:["{src}, so I wanted to introduce myself.","{src} and I'm the one working on it.","{src}. Most of it is ready to go.","{src}, figured a text might be easier than a call.","{src}, and I didn't want to leave you hanging.","{src}. I'm local and I'd be the one taking care of it."],
- c:["Is this still something you're looking for?","Who do you have your insurance with now?","Got a couple minutes today, or is tomorrow better?","Ok if I ask you two quick questions to finish it?","What made you start looking?","What are you hoping to change about what you have now?","Better to text or call?"]}
+ a:["{src}, so I wanted to introduce myself.", "{src} and I'm the one working on it.", "{src}. Most of it is ready to go.", "{src}, figured a text might be easier than a call.", "{src}, and I didn't want to leave you hanging.", "{src}. I'm local and I'd be the one taking care of it.", "{src} and wanted to say hi before I send anything over.", "{src}. I'll be the person helping you with it.", "{src}, so I'm reaching out to get it finished.", "{src} and I want to make sure I get it right.", "{src}. It won't take long to finish.", "{src}, and texting seemed easier than leaving a voicemail.", "{src}. I'd like to see what I can do for you.", "{src} and I wanted to put a name to it.", "{src}, so you'll be dealing with me directly.", "{src}. I just need a couple of things from you to wrap it up.", "{src}, and I can get it moving today.", "{src}. No long phone call needed.", "{src} and I'd be happy to help.", "{src}, so I wanted to see if it's a good time."],
+ c:["Is this still something you're looking for?", "Who do you have your insurance with now?", "Got a couple minutes today, or is tomorrow better?", "Ok if I ask you two quick questions to finish it?", "What made you start looking?", "What are you hoping to change about what you have now?", "Better to text or call?", "Are you still shopping around for insurance?", "When's a good time to go over it?", "Are you happy with who you have now?", "Is it ok if I text you a couple of questions?", "When does your current policy renew?", "What matters most to you, the price or the coverage?", "Is this a good number for you?", "Do you have five minutes today?", "Would you like me to finish it up?", "Are you open to seeing the price?", "What are you paying right now?", "Is morning or afternoon better for you?", "How soon do you need coverage?", "Want me to get started on it?", "How long have you been with your current company?"]},
+{n:"Last text",v:0,
+ a:["This'll be my last text about your {q}.", "I'll leave you alone on the {q} after this one.", "Haven't been able to catch you on the {q}, so I'm going to close it out.", "I don't want to keep filling up your phone about the {q}, so this is it from me.", "Going to close out your {q} on my end.", "Seems like now's not the right time for the {q}.", "Last one from me on the {q}, I promise.", "I'm taking the {q} off my list after today.", "I haven't heard back, so I'll take it that you're all set on the {q}.", "I've tried you a few times on the {q}, so I'll stop here.", "I don't want to be a pest, so this is my last text on the {q}.", "Wrapping up your {q} on my end.", "I'm going to go ahead and close your {q}.", "I'll stop reaching out about the {q} after this.", "Before I close out your {q}, I wanted to try you once more.", "This is my last check in on the {q}.", "I figure the {q} isn't a priority right now, and that's ok.", "One last text on your {q} and I'll leave you be.", "I'm about to close your file on the {q}.", "Looks like we keep missing each other on the {q}, so I'll let it go after this.", "I'm going to assume the {q} isn't something you need right now.", "I won't keep bugging you about the {q}.", "Closing the loop on your {q}.", "Not going to keep texting you about the {q}."],
+ c:["Want me to keep it open instead?", "Ok if I check in before your next renewal?", "If anything changes you've got my number.", "Any reason to keep it open?", "Just reply open if you want me to hang on to it.", "Thanks either way for letting me quote it.", "If you still want it, just text me back.", "Did you want to do anything with it first?", "If I don't hear back I'll close it out.", "If you ever want to look at it again, I'm a text away.", "Should I close it, or are you still thinking about it?", "Speak now or I'm closing it out.", "If I've got it wrong, just let me know.", "Yes to keep it, no to close it.", "Is there anything I could've done better?", "You can always reach me at this number.", "If the timing gets better, reach out.", "Want one more look at it first?", "No reply needed if you're all set.", "Would you want me to try you again in a few months?", "If you want to keep going, just say so.", "Thanks for your time on this.", "If something comes up down the road, text me.", "Is it a no, or just not right now?"]}
 ];
 const O=[
 {n:"It's more than I pay now",v:1,
- a:["I get it, it's more than you're paying now.","Totally hear you on the price.","Fair, nobody wants to pay more.","I know the price jumped out at you.","Yeah, it's a little more than what you have."],
- c:["Which would be easier to come up with?","What day works best to get you covered?","Want me to price a leaner version so you can compare?","What number were you hoping for?","If the price worked, would you want to move forward?","Is it the monthly or the total that bugs you?","Want to go through what's in it together?"]},
+ a:["I get it, it's more than you're paying now.", "Totally hear you on the price.", "Fair, nobody wants to pay more.", "I know the price jumped out at you.", "Yeah, it's a little more than what you have.", "I don't blame you on the price.", "Price matters, I understand that.", "I get it, that's a real difference.", "I know it came in higher than you wanted."],
+ c:["Which would be easier to come up with?", "What day works best to get you covered?", "Want me to price a leaner version so you can compare?", "What number were you hoping for?", "If the price worked, would you want to move forward?", "Is it the monthly or the total that bugs you?", "Want to go through what's in it together?", "What would you be comfortable paying?", "Want me to see what we can adjust?", "Is there a price where this works for you?", "Can I show you what the extra gets you?"],
+ z:["I know the price was the hard part.", "I understand the price wasn't where you wanted it."]},
 {n:"Just paid / waiting for renewal",v:1,
- a:["Makes sense, you just paid them.","Totally understand wanting to wait for the renewal.","Yeah, bad timing when you just made a payment.","I get it, you don't want to pay twice."],
- c:["We can start now and ask {k} to refund what you haven't used, or set it for your renewal with nothing due today. Which is better for you?","When does it renew? I can set it up for that day with nothing due now.","Want to start now, or line it up for your renewal date?","Would the renewal date work better for you?","What date does yours renew?","If nothing's due today, want to get it scheduled?"]},
+ a:["Makes sense, you just paid them.", "Totally understand wanting to wait for the renewal.", "Yeah, bad timing when you just made a payment.", "I get it, you don't want to pay twice.", "Totally fair, you're already paid up.", "I hear you on waiting.", "No problem on the timing.", "That's fine, we can work around it."],
+ c:["We can start now and ask {k} to refund what you haven't used, or set it for your renewal with nothing due today. Which is better for you?", "When does it renew? I can set it up for that day with nothing due now.", "Want to start now, or line it up for your renewal date?", "Would the renewal date work better for you?", "What date does yours renew?", "If nothing's due today, want to get it scheduled?", "How far out is your renewal?", "Can I set it up for your renewal so it's done?", "Want me to hold it until then?", "Should I put your renewal date down?"],
+ z:["I know you wanted to wait for your renewal.", "I understand the timing wasn't right."]},
 {n:"Need to talk to my spouse",v:1,
- a:["Makes sense, you should both be good with it.","Totally understand wanting to talk it over.","Of course, talk it over.","I'd want to check at home too."],
- c:["Is there a better day to get this set up?","Did you two get a chance to talk?","Want to do a quick call with both of you?","Anything they'd want to know that I can answer?","When do you think you'll both have a minute?","Want me to send something short you can show them?"]},
+ a:["Makes sense, you should both be good with it.", "Totally understand wanting to talk it over.", "Of course, talk it over.", "I'd want to check at home too.", "That's a decision for both of you.", "No problem, check with them first.", "I get it, I'd do the same.", "Smart, make sure you're both on board."],
+ c:["Is there a better day to get this set up?", "Did you two get a chance to talk?", "Want to do a quick call with both of you?", "Anything they'd want to know that I can answer?", "When do you think you'll both have a minute?", "Want me to send something short you can show them?", "How'd that talk go?", "Did they have any questions?", "Can we set up a time for the three of us?", "What did they think?"],
+ z:["I know you wanted to talk it over at home.", "I understand it's a decision for both of you."]},
 {n:"Want to shop around",v:1,
- a:["Smart to compare.","Totally fair, I'd look around too.","No problem, get your quotes.","I'd do the same thing."],
- c:["Check the property damage number on the others. What are they giving you?","Want to send me theirs so we compare the same coverage?","Is there a better day to get this set up?","Who else are you looking at?","How does mine stack up so far?","Want me to look over the others for you?"]},
+ a:["Smart to compare.", "Totally fair, I'd look around too.", "No problem, get your quotes.", "I'd do the same thing.", "Makes sense to see what's out there.", "I'd compare too.", "Nothing wrong with checking around.", "Good idea to look at a few."],
+ c:["Check the property damage number on the others. What are they giving you?", "Want to send me theirs so we compare the same coverage?", "Is there a better day to get this set up?", "Who else are you looking at?", "How does mine stack up so far?", "Want me to look over the others for you?", "Find anything you like yet?", "What have you seen so far?", "How many quotes are you getting?", "What would make you pick one over the other?"],
+ z:["I know you wanted to look around first.", "I hope the shopping went well."]},
 {n:"Just email me the quote",v:1,
- a:["Absolutely, I'll send it over.","No problem, I can email it and text it to you.","Sure thing, I'll get it to you.","Yep, I can send that."],
- c:["What day works best for you to get started?","When should I check back after you've looked?","Is the email I have for you still good?","Want me to text it too?","Can we pick a day now to go over it?","What part do you want to look at closest?"]},
+ a:["Absolutely, I'll send it over.", "No problem, I can email it and text it to you.", "Sure thing, I'll get it to you.", "Yep, I can send that.", "Happy to email it.", "Yep, easy enough.", "You got it, I'll email it.", "Sending it is no problem."],
+ c:["What day works best for you to get started?", "When should I check back after you've looked?", "Is the email I have for you still good?", "Want me to text it too?", "Can we pick a day now to go over it?", "What part do you want to look at closest?", "What's the best email for you?", "When do you think you'll get to look at it?", "Mind if I follow up in a couple of days?", "Want the short version by text too?"],
+ z:["I know you wanted to look it over on your own.", "The quote should be in your email if you want it."]},
 {n:"I'm really busy",v:0,
- a:["Sorry, sounds like I caught you at a bad time.","No worries, I know you're busy.","Got it, I'll keep this quick.","I hear you, it's a busy time."],
- c:["Is later this afternoon better, or tomorrow morning?","Want to just knock it out over text?","When's a good time to catch you?","Morning or evening better for you?","Should I try you tomorrow?","Can I text you the questions so you can answer when you're free?"]},
+ a:["Sorry, sounds like I caught you at a bad time.", "No worries, I know you're busy.", "Got it, I'll keep this quick.", "I hear you, it's a busy time.", "My bad on the timing.", "I know you've got a lot going on.", "Totally get it, you're slammed.", "I'll be quick then."],
+ c:["Is later this afternoon better, or tomorrow morning?", "Want to just knock it out over text?", "When's a good time to catch you?", "Morning or evening better for you?", "Should I try you tomorrow?", "Can I text you the questions so you can answer when you're free?", "What time is good for you?", "Is the weekend easier?", "Would after work be better?", "Want me to text instead of call?"],
+ z:["I know you've been busy.", "I know it's been a hectic time for you."]},
 {n:"Who is this?",v:0,
- a:["Fair question. {src}.","Sorry, should've said that first. {src}.","Good question. {src}.","Totally fair to ask. {src}."],
- c:["Is that still something you want to look at?","Ok if I send it over?","Did you already get it taken care of?","Are you still looking around?","Want me to send you what I have?","Is now an ok time to text?"]},
+ a:["Fair question. {src}.", "Sorry, should've said that first. {src}.", "Good question. {src}.", "Totally fair to ask. {src}.", "Sorry for not leading with that. {src}.", "That's on me, I should've explained. {src}.", "Makes sense you'd ask. {src}."],
+ c:["Is that still something you want to look at?", "Ok if I send it over?", "Did you already get it taken care of?", "Are you still looking around?", "Want me to send you what I have?", "Is now an ok time to text?", "Does that ring a bell?", "Want to take a look at it?", "Would you like the details?", "Is this a good time?"],
+ z:["Sorry if I caught you off guard.", "I know you weren't expecting to hear from me."]},
 {n:"I didn't request a quote",v:0,
- a:["Sorry about that. {src}.","My mistake if this got to you by accident. {src}.","Got it, thanks for telling me. {src}.","Sorry for the mix up. {src}."],
- c:["Want me to take you off the list, or would the price be useful?","Should I close it out for you?","Any interest in seeing it, or should I leave you be?","Would you rather I take you off?","Could somebody at home have asked for it?","Want me to leave it alone?"]},
+ a:["Sorry about that. {src}.", "My mistake if this got to you by accident. {src}.", "Got it, thanks for telling me. {src}.", "Sorry for the mix up. {src}.", "Understood, and I'm sorry to bother you. {src}.", "Ok, thanks for letting me know. {src}.", "No worries. {src}."],
+ c:["Want me to take you off the list, or would the price be useful?", "Should I close it out for you?", "Any interest in seeing it, or should I leave you be?", "Would you rather I take you off?", "Could somebody at home have asked for it?", "Want me to leave it alone?", "Should I remove you?", "Is there any chance you'd still want to see it?", "Do you want me to delete it?"],
+ z:["Sorry again for the mix up.", "I understand you didn't ask for it."]},
 {n:"I'm not interested",v:0,
- a:["Totally get it.","No problem at all.","Fair enough.","I hear you."],
- c:["Ok if I check in before your next renewal, or should I close it out?","Is it the timing, or are you all set?","If that ever changes you've got my number.","Mind if I ask why, just so I know?","Want me to take you off my list?","Should I check back next year or leave it?"]},
+ a:["Totally get it.", "No problem at all.", "Fair enough.", "I hear you.", "Ok, I respect that.", "Understood.", "That's fair.", "All good."],
+ c:["Ok if I check in before your next renewal, or should I close it out?", "Is it the timing, or are you all set?", "If that ever changes you've got my number.", "Mind if I ask why, just so I know?", "Want me to take you off my list?", "Should I check back next year or leave it?", "Is it a no for now, or for good?", "Would you want me to check back down the road?", "Anything I should know for next time?"],
+ z:["I understand it's not for you.", "I respect that you're not interested."]},
 {n:"I already have insurance",v:0,
- a:["Good, glad you're covered.","Right, looks like you're with {k}.","Makes sense, most people I talk to do.","Good to hear you've got something in place."],
- c:["{pdq}","Want me to compare it side by side with ours?","When was the last time someone went over it with you?","How's it been with them?","Has your rate gone up lately?","Is there anything you'd change about it?"]},
+ a:["Good, glad you're covered.", "Right, looks like you're with {k}.", "Makes sense, most people I talk to do.", "Good to hear you've got something in place.", "That's good.", "Glad you've got coverage.", "Ok good, at least you're protected.", "Most people do, makes sense."],
+ c:["{pdq}", "Want me to compare it side by side with ours?", "When was the last time someone went over it with you?", "How's it been with them?", "Has your rate gone up lately?", "Is there anything you'd change about it?", "Are you happy with them?", "What do you like about them?", "When does it renew?", "Would you be open to a second opinion?"],
+ z:["I know you've already got coverage.", "Glad you're covered where you are."]},
 {n:"Just signed with someone else",v:0,
- a:["Glad you got it taken care of.","Got it, no hard feelings.","Congrats on getting it done.","Nice, one less thing to deal with."],
- c:["Who'd you end up going with?","{pdq}","Want me to double check the coverage against ours?","How'd the price come out?","Ok if I check in before it renews?","What made you pick them?"]},
+ a:["Glad you got it taken care of.", "Got it, no hard feelings.", "Congrats on getting it done.", "Nice, one less thing to deal with.", "Good for you, that's off your plate.", "Congrats on the new policy.", "Ok, glad you're covered.", "Thanks for telling me."],
+ c:["Who'd you end up going with?", "{pdq}", "Want me to double check the coverage against ours?", "How'd the price come out?", "Ok if I check in before it renews?", "What made you pick them?", "What did you like about them?", "Did they go over the coverage with you?", "Would you let me quote it next time?", "When does that one renew?"],
+ z:["Glad you found something that works.", "Congrats on getting covered."]},
 {n:"My spouse handles that",v:0,
- a:["That's great, makes it easy on you.","Got it, no problem.","Makes sense, they're the one to talk to.","Same way at a lot of houses."],
- c:["Want me to send you the price so you can pass it on?","Would it be easier if I texted both of you?","When would be a good time to catch you both?","What's the best way to reach them?","Is there a good time tonight for them?","Should I write up the short version for them?"]},
+ a:["That's great, makes it easy on you.", "Got it, no problem.", "Makes sense, they're the one to talk to.", "Same way at a lot of houses.", "Ok, thanks for letting me know.", "Good to know.", "No problem, I can work with that.", "I'll keep that in mind."],
+ c:["Want me to send you the price so you can pass it on?", "Would it be easier if I texted both of you?", "When would be a good time to catch you both?", "What's the best way to reach them?", "Is there a good time tonight for them?", "Should I write up the short version for them?", "Can you pass my number along?", "Would they be open to a quick text from me?", "Should I send it so they can look?", "Is evening better to get you both?"],
+ z:["I know your spouse handles this.", "Feel free to pass my number to your spouse."]},
 {n:"Bad experience with your company",v:0,
- a:["I'm sorry you went through that.","That's frustrating, I'd be upset too.","That shouldn't have happened, I'm sorry.","I get why you'd be careful after that."],
- c:["What happened, if you don't mind me asking?","We're a separate local office, so I'd like to hear about it. What went wrong?","What would you want done differently?","Was it a claim, the price, or the service?","Would you be open to telling me about it?","Did anyone ever make it right?"]},
+ a:["I'm sorry you went through that.", "That's frustrating, I'd be upset too.", "That shouldn't have happened, I'm sorry.", "I get why you'd be careful after that.", "I hate to hear that.", "That's not ok, I'm sorry.", "You shouldn't have to deal with that.", "I understand why you feel that way."],
+ c:["What happened, if you don't mind me asking?", "We're a separate local office, so I'd like to hear about it. What went wrong?", "What would you want done differently?", "Was it a claim, the price, or the service?", "Would you be open to telling me about it?", "Did anyone ever make it right?", "How long ago was that?", "Is there anything I can do about it?", "Would you give me a chance to do better?", "What was the biggest problem?"],
+ z:["I'm sorry about what happened before.", "I understand it left a bad taste."]},
 {n:"Give me your price first",v:0,
- a:["Happy to.","Sure, no problem.","Yep, I can do that.","No problem, I'd want the number too."],
- c:["I just want to check a couple of discounts first. Do you own or rent?","Can I confirm two quick things so the number's right?","{pricea}","What are you paying now, so I can compare?","Any other drivers in the house?","Is it just the one car, or more?"]},
+ a:["Happy to.", "Sure, no problem.", "Yep, I can do that.", "No problem, I'd want the number too.", "Of course.", "Fair, let's get to the number.", "Absolutely.", "I don't like dragging it out either."],
+ c:["I just want to check a couple of discounts first. Do you own or rent?", "Can I confirm two quick things so the number's right?", "{pricea}", "What are you paying now, so I can compare?", "Any other drivers in the house?", "Is it just the one car, or more?", "Can I check two quick things so it's right?", "Who's all driving?", "Is the address I have still right?", "Who do you have now?"],
+ z:["I know you just wanted the number.", "I know the price was the main thing."]},
 {n:"No one can beat my rate",v:0,
- a:["Nice, you must've shopped around.","That's great, sounds like a good rate.","Good for you, that's not easy to find.","If it's that good I'd hang on to it."],
- c:["What are they charging you a month?","Did it go up at the last renewal?","{pdq}","When does it renew?","Want me to at least check that the coverage matches?","How long have you been with them?"]}
+ a:["Nice, you must've shopped around.", "That's great, sounds like a good rate.", "Good for you, that's not easy to find.", "If it's that good I'd hang on to it.", "That's a solid spot to be in.", "I respect that, a good rate is worth keeping.", "Good job on that.", "Ok, sounds like you're in good shape."],
+ c:["What are they charging you a month?", "Did it go up at the last renewal?", "{pdq}", "When does it renew?", "Want me to at least check that the coverage matches?", "How long have you been with them?", "Mind if I try?", "Has it stayed the same?", "Do you know what coverage you're getting for it?", "Would you want to know if I could?"],
+ z:["I know you've got a good rate now.", "Sounds like you're in a good spot with your rate."]}
 ];
 
 const $=i=>document.getElementById('qt-'+i),val=i=>$(i).value.trim(),usd=n=>"$"+n.toLocaleString("en-US");
@@ -1570,8 +1588,8 @@ const isAuto=()=>/auto/.test($("line").value);
 function reasons(){
   const l=$("line").value,p=+$("pd").value,v=[];
   if(isAuto()&&p>15000){
-    v.push(`It has ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`I made sure it has ${usd(p)} in property damage. A lot of people only carry the minimum and don't know it.`);
-    if(p>=60000)v.push(`The part I'd look at is the ${usd(p)} in property damage coverage. A new F-150 alone runs about $60,000.`);
+    v.push(`It has ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`I made sure it has ${usd(p)} in property damage. A lot of people only carry the minimum and don't know it.`,`I put ${usd(p)} in property damage on there for you.`,`It comes with ${usd(p)} in property damage, for the other person's car if an accident's your fault.`,`You'd have ${usd(p)} for damage to someone else's car.`,`Maryland's minimum is only $15,000 in property damage. This one has ${usd(p)}.`,`I'd compare the property damage to what you have now. This one's ${usd(p)}.`);
+    if(p>=60000)v.push(`The part I'd look at is the ${usd(p)} in property damage coverage. A new F-150 alone runs about $60,000.`,`Trucks run $60,000 now, so I went with ${usd(p)} in property damage.`,`If you totaled a $60,000 truck, the ${usd(p)} in property damage would be there for it.`);
   }
   if(l==="home")v.push("I can also look at bundling your auto for the multi-policy discount.");
   if(l==="auto and renters")v.push("The renters covers your stuff too, your landlord's policy doesn't.");
@@ -1583,30 +1601,46 @@ const NOSAVE=/^(It's more|I didn't|I'm not int|Bad exp)/;
 const useSaving=()=>saving()&&!NOSAVE.test(O[+$("obj").value]?.n||"");
 function savings(){
   const n=saving(),a="$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" "+$("per").value,p=+$("pd").value;
-  if(isAuto()&&p>15000)return [`It saves you ${a}, and it has ${usd(p)} in property damage.`,`You'd be saving ${a} and you'd have ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`You'd pay ${a} less than you do now, with ${usd(p)} in property damage.`,`We got you ${a} in savings, and I made sure it has ${usd(p)} in property damage.`];
-  return [`It saves you ${a}.`,`You'd be saving ${a}.`,`You'd pay ${a} less than you do now.`,`We got you ${a} in savings.`];
+  if(isAuto()&&p>15000)return [`It saves you ${a}, and it has ${usd(p)} in property damage.`,`You'd be saving ${a} and you'd have ${usd(p)} in property damage, which pays for the other car if you hit someone.`,`You'd pay ${a} less than you do now, with ${usd(p)} in property damage.`,`We got you ${a} in savings, and I made sure it has ${usd(p)} in property damage.`,`That's ${a} back in your pocket, with ${usd(p)} in property damage.`,`It comes out ${a} cheaper than what you have, and that's with ${usd(p)} in property damage.`,`You'd keep ${a} and have ${usd(p)} for damage to someone else's car.`,`I was able to save you ${a} with ${usd(p)} in property damage on it.`];
+  return [`It saves you ${a}.`,`You'd be saving ${a}.`,`You'd pay ${a} less than you do now.`,`We got you ${a} in savings.`,`That's ${a} back in your pocket.`,`It comes out ${a} cheaper than what you have now.`,`I was able to save you ${a}.`,`You'd keep an extra ${a}.`];
 }
 let pick,edited=false;const seen=[];
-const roll=()=>{const n=()=>Math.random();return {h:n(),a:n(),oa:n(),v:n(),c:n(),w:n()}};
-const at=(l,x)=>l[Math.floor(x*l.length)];
+// The lines that fit what's picked right now.
+function lines(){
+  const x=S[+$("sit").value],o=O[+$("obj").value],sv=useSaving(),last=x.n==="Last text",ghost=x.n==="Ghosted",vs=reasons();
+  return {
+    a:o&&!ghost&&!last?[""]:x.a,
+    o:o?(last?o.z:o.a):[""],
+    v:sv?savings():(o?o.v:x.v)&&vs.length&&!ghost&&!last?vs:[""],
+    c:(o&&!last?o:x).c.filter(c=>c!=="Which would be easier to come up with?"&&!(noPd()&&/property damage/.test(c))&&!(sv&&/pricea|paying now|paying right now|charging you|price come out|price land|Did it go up|the price\?|Is it the price|or the coverage/.test(c))),
+    w:WISH,g:["Hey","Hi","Hey","Hi","Hello"]
+  };
+}
+// Deals like a deck of cards: every line gets used before any line comes back.
+const decks={};
+function roll(){
+  const l=lines(),p={},id=$("sit").value+"/"+$("obj").value+"/";
+  for(const k in l){
+    const key=(k==="w"||k==="g"?"":id)+k+l[k].length;
+    if(!decks[key]?.length){decks[key]=l[k].map((_,i)=>i);for(let i=decks[key].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[decks[key][i],decks[key][j]]=[decks[key][j],decks[key][i]]}}
+    p[k]=decks[key].pop();
+  }
+  return p;
+}
 function build(p){
-  const n=val("cust"),r=val("rep"),x=S[+$("sit").value],o=O[+$("obj").value],vs=reasons(),ghost=x.n==="Ghosted",skip=o&&!ghost;
-  const sv=useSaving(),v=sv?at(savings(),p.v):(o?o.v:x.v)&&vs.length&&!(o&&ghost)?at(vs,p.v):"";
-  const asks=(o||x).c.filter(c=>c!=="Which would be easier to come up with?"&&!(noPd()&&/property damage/.test(c))&&!(sv&&/pricea|paying now|charging you|price come out|price land|Did it go up|Is it the price|fresh numbers|run it again/.test(c)));
-  let t=[skip?"":at(x.a,p.a),o?at(o.a,p.oa):"",v,at(asks,p.c)].filter(Boolean).join(" ");
-  t=t.replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>noPd()?"Do you know when it was last reviewed?":isAuto()?"Do you know what your property damage limit is?":"Do you know when it was last reviewed?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{k}","your current company");
-  t=t[0].toUpperCase()+t.slice(1);
-  const g=p.h<.6,who=(r||"your agent")+" with "+$("co").value;
-  return (g?"Hey":"Hi")+(n?" "+n:"")+(g?", it's ":", this is ")+who+". "+at(WISH,p.w)+" "+t;
+  const n=val("cust"),l=lines(),at=k=>l[k][p[k]%l[k].length],g=at("g");
+  let t=[at("a"),at("o"),at("v"),at("c")].filter(Boolean).join(" ");
+  t=t.replaceAll("{src}","I have your info here for a quote").replaceAll("{pdq}",()=>noPd()?"Do you know when it was last reviewed?":"Do you know what your property damage limit is?").replaceAll("{pricea}","Mind telling me what you pay now so I can compare?").replaceAll("{q}",()=>$("line").value+" quote").replaceAll("{k}","your current company");
+  return g+(n?" "+n:"")+(g==="Hi"?", this is ":", it's ")+(val("rep")||"your agent")+" with "+$("co").value+". "+at("w")+" "+t[0].toUpperCase()+t.slice(1);
 }
 const hint=()=>val("save")&&!saving()?"Savings needs to be a number, like 40.":saving()&&!useSaving()?"Savings left out, since it doesn't fit this kind of text.":"Copy it and send, or click again for a different one.";
 function fresh(){
   let t;for(let i=0;i<40;i++){pick=roll();t=build(pick);if(!seen.includes(t))break}
-  seen.push(t);if(seen.length>25)seen.shift();
+  seen.push(t);if(seen.length>5000)seen.shift();
   edited=false;$("msg").value=t;$("note").textContent=hint();
 }
 // Every follow-up text gets one of these right after the intro.
-const WISH=["Hope all is well.","I hope all is well.","Hope you're doing well.","Hope everything's going well.","Hope all is well with you.","Hope your week's going well.","Hope you and the family are doing well.","Hope things are good on your end.","Hope you've been well.","Hope your day's going good."];
+const WISH=["Hope all is well.","I hope all is well.","Hope you're doing well.","Hope everything's going well.","Hope all is well with you.","Hope your week's going well.","Hope you and the family are doing well.","Hope things are good on your end.","Hope you've been well.","Hope your day's going good.","Hope you're having a good week.","Hope all is good with you.","Hope you're having a good day.","Hope everything is good with you.","Hope all's well on your end.","Hope you're doing good.","I hope you've been doing well.","I hope everything is going well with you.","Hope life's treating you well.","Hope things are going well."];
 let last="";
 function changed(e){
   store("fu-co",$("co").value);

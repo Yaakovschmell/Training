@@ -1655,7 +1655,7 @@ function changed(e){
   $("sit").options[b].disabled=!ADDS[l];if(!ADDS[l]&&+$("sit").value===b)$("sit").value=S.findIndex(x=>x.n==="Quote follow-up");
   $("add").innerHTML=(ADDS[l]||ADDS.auto).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
   if([...$("add").options].some(x=>x.value===had))$("add").value=had;
-  const x=S[+$("sit").value].n;store("fu-rep",val("rep"));store("fu-co",$("co").value);
+  const x=S[+$("sit").value].n;store("fu-co",$("co").value);
   $("pdbox").hidden=!isAuto();$("whybox").hidden=x!=="Keep a lead warm";$("addbox").hidden=x!=="Add a bundle";$("items").hidden=x!=="Missing information";
   if(e&&/qt-(sit|obj)$/.test(e.target.id))return fresh();
   if(edited)$("note").textContent="Your edits were kept. Click for a new text to use this change.";
@@ -1693,7 +1693,7 @@ function welcome(){
 ["policy","paid","date","pol2","date2"].forEach(i=>$(i).addEventListener("input",welcome));["type","homepay"].forEach(i=>$(i).addEventListener("change",welcome));
 $("wcopy").onclick=()=>copy("welcome","wnote",/\[/.test($("welcome").value)?"Copied, but it still has [blanks] to fill in.":"Copied. Paste it into your text.");
 
-$("rep").value=store("fu-rep");if([...$("co").options].some(o=>o.value===store("fu-co")))$("co").value=store("fu-co");pick=roll();changed();fresh();welcome();
+$("rep").value="";try{localStorage.removeItem("fu-rep")}catch{}if([...$("co").options].some(o=>o.value===store("fu-co")))$("co").value=store("fu-co");pick=roll();changed();fresh();welcome();
 }
 </script>
 </body>

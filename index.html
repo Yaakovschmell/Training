@@ -1221,8 +1221,6 @@
 #welcome-text .qt label{display:block;font-size:14px;font-weight:600;color:var(--text-dark)}
 #welcome-text .qt input[type=text],#welcome-text .qt select{display:block;width:100%;height:46px;margin-top:5px;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;background:var(--cream);color:var(--text-dark);font:400 16px var(--body)}
 #welcome-text .qt [hidden]{display:none}
-#welcome-text .qt .qt-check{display:flex;align-items:center;gap:10px;min-height:46px;align-self:end;padding:0 12px;border:1px solid var(--cream3);border-radius:8px;cursor:pointer}
-#welcome-text .qt .qt-check input{width:19px;height:19px;margin:0;accent-color:var(--gold)}
 #welcome-text .qt textarea{display:block;width:100%;margin-top:16px;padding:16px 18px;border:0;border-radius:18px 18px 18px 4px;background:var(--cream);color:var(--text-dark);font:400 17px/1.5 var(--body);resize:vertical;field-sizing:content;min-height:110px}
 #welcome-text .qt-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:var(--text-mid)}
 #welcome-text .qt button{min-height:46px;border:0;border-radius:8px;font:600 16px var(--body);cursor:pointer;padding:0 26px}
@@ -1243,7 +1241,7 @@
       <label id="qt-datebox">Monthly payment date<input type="text" id="qt-date" autocomplete="off" placeholder="5th"></label>
       <label id="qt-homebox">Who pays the home policy<select id="qt-homepay"><option value="escrow">Mortgage company (escrow)</option><option value="self">Customer (self-pay)</option></select></label>
       <label id="qt-date2box">Renters payment date, if different<input type="text" id="qt-date2" autocomplete="off"></label>
-      <label class="qt-check"><input type="checkbox" id="qt-road">Add roadside</label>
+      <label>Roadside<select id="qt-road"><option value="" disabled selected hidden>Pick one</option><option value="yes">They have it</option><option value="no">They don't have it</option></select></label>
       <label id="qt-roadbox" hidden>Roadside policy number<input type="text" id="qt-roadno" autocomplete="off"></label>
     </div>
     <textarea id="qt-welcome" rows="9" aria-label="Welcome text, editable"></textarea>
@@ -1671,14 +1669,16 @@ function welcomeText(){
 auto&&`Your ${t2?"Auto ":""}policy number is ${val("policy")||(t2?"[auto policy number]":"[policy number]")}. Today's payment is ${val("paid")||"[amount]"} and each month moving forward Allstate will send a request to your bank on the ${date}. If you need a few extra days you can suspend a payment on the app or at Allstate.com. This will also give you a 7 day extension on your payment. All bills can be paid on the app or Allstate.com.`,
 t2==="renters"&&`Your Renters policy number is ${val("pol2")||"[renters policy number]"} and each month moving forward we have your payment set up to come from your bank on the ${val("date2")||date}.`,
 home&&`Your Home policy number is ${homeNo}. ${$("homepay").value==="escrow"?"We are going to be sending the invoice to your mortgage company for them to pay. ":""}An inspector may come to make sure we are insuring your house properly, as well as to check on any liabilities that may need to be fixed.`,
-$("road").checked&&`Your Roadside policy number is ${val("roadno")||"[roadside policy number]"}. For roadside service, please call 800-347-8880.`,
+$("road").value==="yes"&&`Your Roadside policy number is ${val("roadno")||"[roadside policy number]"}. For roadside service, please call 800-347-8880.`,
+!$("road").value&&"[pick if they have roadside or not]",
+$("road").value==="no"&&"You did not opt in for roadside assistance. If you would like to add it at any time, please call 800-347-8880 or visit https://www.allstate.com/roadside-assistance",
 auto&&"Be sure to set up Drivewise. Drivewise is a great discount - you get 10 percent off now and at renewal anywhere from 3 to 15 percent. All drivers on the policy need to participate to be eligible for the maximum discount.",
 auto&&"Please send me a copy of the registration as the car needs to be owned or co-owned."
   ].filter(Boolean).join("\n\n");
 }
 function welcome(){
   const [t,t2]=$("type").value.split(" "),auto=t==="auto",two=t2==="renters"?"Renters":t2?"Home":"";
-  $("roadbox").hidden=!$("road").checked;$("paidbox").hidden=$("datebox").hidden=!auto;$("date2box").hidden=t2!=="renters";$("pol2box").hidden=!two;$("homebox").hidden=auto&&t2!=="home";
+  $("roadbox").hidden=$("road").value!=="yes";$("paidbox").hidden=$("datebox").hidden=!auto;$("date2box").hidden=t2!=="renters";$("pol2box").hidden=!two;$("homebox").hidden=auto&&t2!=="home";
   $("pollabel").textContent=two?"Auto policy number":"Policy number";$("pol2label").textContent=two+" policy number";
   $("welcome").value=welcomeText();$("welcome").rows=12;
   $("wnote").textContent=/\[/.test($("welcome").value)?"Fill in the boxes to replace the [blanks].":"Ready to copy.";

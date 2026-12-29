@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Live call board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600&display=swap">
+<style>
+:root{--deep:#0d2b1e;--deep2:#1a3d2b;--gold:#c9933a;--gold2:#e8b96a;--bg:#f5efe3;--card:#fffdf8;--line:#d9cdb6;--ink:#0d1a12;--soft:#4a6353;--on:#1f7a4d;--red:#b23323}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:none;padding:0 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
+header{background:var(--deep);color:#f5efe3;padding:22px 0 26px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:34px}header button{border-color:#4f7560}header button:hover{background:var(--deep2)}
+#status{color:#c5d8cb;font-size:15px;margin-top:4px}#status.bad{color:#ffb9a8;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}#signin{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px}
+.big b{display:block;font:600 clamp(32px,4.6vw,60px)/1 Fraunces,Georgia,serif;color:var(--gold2);font-variant-numeric:tabular-nums}.big span{color:#c5d8cb;font-size:15px}
+main{padding-top:24px!important;padding-bottom:48px!important}
+.sort{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.sort button[aria-pressed=true]{background:var(--deep);color:#f5efe3;border-color:var(--deep)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{font-size:14px;font-weight:600;color:var(--soft);text-align:right;padding:12px 14px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:13px 14px;border-bottom:1px solid #ece3d0;font-size:18px;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{font-weight:600}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--soft)}.st::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #9aab9f}
+.st.call{color:var(--on);font-weight:600}.st.call::before{background:var(--on);border-color:var(--on)}.st.ring,.st.hold{color:#8a5a0c;font-weight:600}.st.ring::before,.st.hold::before{background:var(--gold);border-color:var(--gold)}
+.bar{display:block;height:6px;border-radius:3px;background:var(--gold);margin:5px 0 0 auto;width:var(--w)}
+details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px}summary{cursor:pointer;font-weight:600;min-height:30px}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px;margin-top:10px}#people label{display:flex;gap:10px;align-items:center;min-height:40px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+.setup{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:24px}.setup h2{font-size:24px;margin-bottom:8px}.setup ol{padding-left:22px;margin:12px 0}.setup li{margin:7px 0}
+.setup code{background:var(--bg);padding:3px 7px;border-radius:5px;overflow-wrap:anywhere;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#cid{flex:1 1 260px;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg)}#save{background:var(--deep);color:#f5efe3}
+.foot{color:var(--soft);font-size:14px;margin-top:16px;max-width:80ch}
+@media(max-width:760px){.wrap{padding:0 16px}.big{grid-template-columns:1fr 1fr}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 14px;border-bottom:1px solid var(--line)}td,tr:last-child td{border:0;padding:5px 0;text-align:left}td:first-child{grid-column:span 2}td:nth-child(2){text-align:right}td:nth-child(n+3)::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}.bar{margin-left:0}}
+</style></head><body>
+<header><div class="wrap">
+<div class="top"><div><h1>Live call board</h1><p id="status" role="status"></p></div>
+<div class="btns"><button id="signin">Sign in with RingCentral</button><button id="full">Full screen</button><button id="out" hidden>Sign out</button></div></div>
+<div class="big"><div><b id="t-calls">0</b><span>Calls today</span></div><div><b id="t-talk">0m</b><span>Talk time today</span></div><div><b id="t-now">0</b><span>On a call right now</span></div><div><b id="t-avg">0:00</b><span>Average connected call</span></div></div>
+</div></header>
+<main class="wrap">
+<section class="setup" id="setup" hidden><h2>One-time setup</h2><p>The numbers below are samples until RingCentral is connected.</p>
+<ol><li>Sign in at <a href="https://developers.ringcentral.com/console">developers.ringcentral.com/console</a> as a RingCentral admin and click <b>Create App</b>, then <b>REST API App</b>.</li>
+<li>Under Auth, pick <b>3-legged OAuth flow authorization code</b>, then <b>Client-side web app</b>. Turn on refresh tokens if it asks.</li>
+<li>Set the redirect URI to exactly <code id="redir"></code></li>
+<li>Add the scopes <b>Read Accounts</b>, <b>Read Call Log</b> and <b>Read Presence</b>, and make the app <b>private</b>.</li>
+<li>Create it, then paste the <b>Client ID</b> here. Never paste the Client Secret.</li></ol>
+<div class="row"><input id="cid" autocomplete="off" aria-label="Client ID" placeholder="Client ID"><button id="save">Save</button></div></section>
+<div class="sort"><span>Rank by</span><button data-s="talk">Talk time</button><button data-s="calls">Total calls</button></div>
+<table><thead><tr><th>Name</th><th>Right now</th><th>Total calls</th><th>Outbound</th><th>Answered</th><th>Missed</th><th>Talk time</th><th>Average call</th></tr></thead><tbody id="rows"></tbody></table>
+<details id="pick" hidden><summary>Choose who shows on the board</summary><div id="people"></div></details>
+<p class="foot">Status refreshes about every 20 seconds. Finished calls usually show up within a minute or so. Calls between coworkers aren't counted. Talk time uses RingCentral's length for connected calls, so it can differ a little from their reports.</p>
+</main>
+<script>
+{
+/* Paste the RingCentral Client ID between the quotes so nobody on the team has to type it.
+   The Client ID is safe to publish. NEVER put the Client Secret in this file. */
+const CLIENT_ID="";
+const SERVER="https://platform.ringcentral.com";
+
+const $=i=>document.getElementById(i),REDIRECT=location.origin+location.pathname;
+const box=s=>({get:k=>{try{return JSON.parse(s.getItem("cb-"+k))}catch{return null}},set:(k,v)=>{try{v==null?s.removeItem("cb-"+k):s.setItem("cb-"+k,JSON.stringify(v))}catch{}}});
+const tab=box(sessionStorage),keep=box(localStorage);
+const cid=()=>CLIENT_ID||keep.get("cid")||"";
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let token=tab.get("token"),people=[],live={},calls=new Map(),solo=null,demo=!token,sort=keep.get("sort")||"talk",hidden=new Set(keep.get("hidden")||[]),day="",lastOk=0,problem="",run=0;
+
+// ---------- Sign in (OAuth with PKCE, no secret needed) ----------
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function signIn(){
+  if(!cid()){$("setup").hidden=false;$("cid").focus();return}
+  const verifier=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(16)));
+  tab.set("pkce",{verifier,state});
+  const challenge=b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier)));
+  location.assign(SERVER+"/restapi/oauth/authorize?"+new URLSearchParams({response_type:"code",client_id:cid(),redirect_uri:REDIRECT,code_challenge:challenge,code_challenge_method:"S256",state}));
+}
+async function getToken(body){
+  const r=await fetch(SERVER+"/restapi/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:new URLSearchParams({...body,client_id:cid()})});
+  if(!r.ok){const e=Error("token");e.status=r.status;throw e}
+  const t=await r.json();token={access:t.access_token,refresh:t.refresh_token,ends:Date.now()+(t.expires_in-90)*1000};tab.set("token",token);
+}
+function signOut(msg=""){
+  const old=token;run++;token=null;tab.set("token",null);people=[];live={};calls.clear();solo=null;demo=true;problem=msg;sample();paint();
+  if(old)fetch(SERVER+"/restapi/oauth/revoke",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({token:old.access,client_id:cid()})}).catch(()=>{});
+}
+let renewing=null;
+const renew=()=>renewing??=getToken({grant_type:"refresh_token",refresh_token:token.refresh}).finally(()=>renewing=null);
+
+// ---------- RingCentral requests ----------
+let pauseUntil=0;
+async function api(path,query={},retry=true){
+  if(pauseUntil>Date.now())await wait(pauseUntil-Date.now());
+  if(!token)throw Object.assign(Error("signed out"),{status:401});
+  if(Date.now()>token.ends){if(!token.refresh)throw Object.assign(Error("expired"),{status:401});await renew()}
+  const r=await fetch(SERVER+"/restapi/v1.0/account/~"+path+"?"+new URLSearchParams(query),{headers:{Authorization:"Bearer "+token.access,Accept:"application/json"}});
+  if(r.status===401&&retry&&token.refresh){await renew();return api(path,query,false)}
+  if(r.status===429){pauseUntil=Date.now()+(+r.headers.get("Retry-After")||60)*1000;if(retry)return api(path,query,false)}
+  if(!r.ok)throw Object.assign(Error("HTTP "+r.status),{status:r.status});
+  return r.json();
+}
+async function all(path,query,size){
+  const out=[];
+  for(let page=1;page<=30;page++){const j=await api(path,{...query,page,perPage:size}),l=j.records||[];out.push(...l);if(l.length<(j.paging?.perPage||size)||page>=(j.paging?.totalPages||Infinity))break}
+  return out;
+}
+const midnight=()=>{const d=new Date;d.setHours(0,0,0,0);return d};
+async function loadPeople(){
+  try{
+    // Company access first: this only works for admins.
+    await api("/call-log",{type:"Voice",perPage:1});
+    people=(await all("/extension",{status:"Enabled",type:"User"},500)).map(x=>({id:String(x.id),name:x.name||"Ext. "+x.extensionNumber}));solo=null;
+  }catch(e){
+    if(e.status!==403)throw e;
+    const me=await api("/extension/~");solo=String(me.id);people=[{id:solo,name:me.name||"Me"}];
+  }
+}
+async function loadCalls(everything){
+  const today=midnight();if(day!==+today){day=+today;calls.clear();everything=true}
+  // Long calls are logged under the time they started, so look back a few hours each time.
+  const from=everything?today:new Date(Math.max(+today,Date.now()-3*3600e3));
+  for(const r of await all(solo?"/extension/~/call-log":"/call-log",{type:"Voice",view:"Detailed",dateFrom:from.toISOString()},1000))calls.set(r.id,r);
+}
+async function loadLive(){
+  const l=solo?[await api("/extension/~/presence",{detailedTelephonyState:true})]:await all("/presence",{detailedTelephonyState:true},500),next={};
+  for(const p of l){
+    const id=solo||String(p.extension?.id||""),s=p.telephonyStatus&&p.telephonyStatus!=="NoCall"?p.telephonyStatus:p.aggregatedTelephonyStatus||"NoCall";
+    const c=(p.activeCalls||[]).find(c=>c.telephonyStatus===s)||(p.activeCalls||[])[0];
+    next[id]={s,since:c?.startTime?Date.parse(c.startTime):null,off:p.presenceStatus==="Offline"};
+  }
+  live=next;
+}
+
+// ---------- Who gets credit for each call ----------
+const TALKED=/^(Accepted|Call connected|Answered Not Accepted)$/;
+function credit(r,ids){
+  if(r.type&&r.type!=="Voice")return [];
+  const from=String(r.from?.extensionId||""),to=String(r.to?.extensionId||""),own=String(r.extension?.id||""),legs=r.legs?.length?r.legs:[r];
+  if(from&&to&&(solo||ids.has(from)&&ids.has(to)))return [];
+  if(r.direction==="Outbound"){
+    const id=solo||[own,from,...legs.map(l=>String(l.extension?.id||""))].find(x=>ids.has(x));
+    return id?[{id,kind:"out",secs:TALKED.test(r.result)?r.duration||0:0,talked:TALKED.test(r.result)}]:[];
+  }
+  if(solo)return [{id:solo,kind:TALKED.test(r.result)?"in":"miss",secs:TALKED.test(r.result)?r.duration||0:0,talked:TALKED.test(r.result)}];
+  const got={};
+  for(const l of legs){
+    const id=String(l.extension?.id||"");if(!ids.has(id)||!TALKED.test(l.result))continue;
+    const best=got[id],accept=l.legType==="Accept";
+    if(!best||accept&&!best.accept||accept===best.accept&&(l.duration||0)>best.secs)got[id]={accept,secs:l.duration||0};
+  }
+  const l=Object.entries(got).map(([id,x])=>({id,kind:"in",secs:x.secs,talked:true}));
+  if(l.length)return l;
+  if(TALKED.test(r.result)){const id=[own,to].find(x=>ids.has(x));return id?[{id,kind:"in",secs:r.duration||0,talked:true}]:[]}
+  const id=[to,own].find(x=>ids.has(x));return id?[{id,kind:"miss",secs:0}]:[];
+}
+function totals(){
+  const ids=new Set(people.map(p=>p.id)),t={};for(const p of people)t[p.id]={...p,out:0,in:0,miss:0,talk:0,n:0};
+  for(const r of calls.values()){if(Date.parse(r.startTime)<day)continue;for(const c of credit(r,ids)){const x=t[c.id];if(!x)continue;x[c.kind]++;x.talk+=c.secs;if(c.talked)x.n++}}
+  return Object.values(t).map(x=>({...x,calls:x.out+x.in}));
+}
+
+// ---------- Screen ----------
+const clock=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=String(s%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${z}`:`${m}:${z}`};
+const hm=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`};
+const LABEL={CallConnected:["call","On a call"],Ringing:["ring","Ringing"],OnHold:["hold","On hold"],ParkedCall:["hold","Parked"]};
+const nowText=l=>{const x=LABEL[l?.s];return x?[x[0],x[1]+(l.since&&x[0]!=="ring"?" "+clock((Date.now()-l.since)/1000):"")]:["",l?(l.off?"Offline":"Free"):"Unknown"]};
+let shown=[];
+function paint(){
+  shown=(demo?sampleRows:totals()).filter(x=>demo||solo||!hidden.has(x.id)).sort((a,b)=>b[sort]-a[sort]||b.talk-a.talk||a.name.localeCompare(b.name));
+  const top=Math.max(1,...shown.map(x=>x.talk)),sum=k=>shown.reduce((n,x)=>n+x[k],0);
+  $("rows").replaceChildren(...shown.map(x=>{
+    const tr=document.createElement("tr"),add=(v,l)=>{const d=document.createElement("td");d.textContent=v;d.dataset.l=l;tr.append(d);return d};
+    add(x.name,"");const s=add("","");const st=document.createElement("span");st.dataset.id=x.id;s.append(st);
+    add(x.calls,"Total calls");add(x.out,"Outbound");add(x.in,"Answered");add(x.miss,"Missed");
+    const k=add(hm(x.talk),"Talk time"),b=document.createElement("i");b.className="bar";b.style.setProperty("--w",x.talk/top*100+"%");k.append(b);
+    add(clock(x.n?x.talk/x.n:0),"Average call");return tr}));
+  $("t-calls").textContent=sum("calls").toLocaleString();$("t-talk").textContent=hm(sum("talk"));$("t-avg").textContent=clock(sum("n")?sum("talk")/sum("n"):0);
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sort));
+  $("signin").hidden=!!token;$("out").hidden=!token;$("setup").hidden=!demo||!!cid();$("pick").hidden=demo||!!solo;
+  tick();
+}
+function tick(){
+  let n=0;for(const x of shown)if(live[x.id]?.s==="CallConnected"||live[x.id]?.s==="OnHold")n++;$("t-now").textContent=n;
+  document.querySelectorAll("[data-id]").forEach(e=>{const[c,t]=nowText(live[e.dataset.id]);e.className="st "+c;e.textContent=t});
+  const s=$("status"),old=token&&lastOk&&Date.now()-lastOk>120e3;s.className=problem||old?"bad":"";
+  s.textContent=problem||(demo?"Sample numbers. Sign in to see your team.":!lastOk?"Loading today's calls...":old?"Not updating since "+new Date(lastOk).toLocaleTimeString()+". Trying again.":(solo?"Showing your calls only. ":"")+"Updated "+new Date(lastOk).toLocaleTimeString());
+}
+function paintPeople(){
+  $("people").replaceChildren(...[...people].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!hidden.has(p.id);c.onchange=()=>{c.checked?hidden.delete(p.id):hidden.add(p.id);keep.set("hidden",[...hidden]);paint()};l.append(c,p.name);return l}));
+}
+let sampleRows=[];
+function sample(){
+  const N=["Sample A","Sample B","Sample C","Sample D","Sample E","Sample F"],D=[[84,11,2,9840,31],[71,14,1,8460,34],[96,6,4,7020,25],[58,9,0,6300,22],[63,7,3,4980,19],[40,5,2,2760,13]];
+  sampleRows=D.map((d,i)=>({id:"s"+i,name:N[i],out:d[0],in:d[1],miss:d[2],talk:d[3],n:d[4],calls:d[0]+d[1]}));
+  live={s0:{s:"CallConnected",since:Date.now()-412e3},s1:{s:"NoCall"},s2:{s:"Ringing"},s3:{s:"CallConnected",since:Date.now()-95e3},s4:{s:"NoCall"},s5:{s:"NoCall",off:true}};
+}
+function explain(e){
+  if(e.status===401||e.status===400)return signOut("Your sign-in ended. Please sign in again.");
+  problem=e.status===403?"RingCentral blocked this. Check that the app has Read Accounts, Read Call Log and Read Presence.":e.status===429?"RingCentral asked us to slow down. Trying again shortly.":"Can't reach RingCentral. Trying again.";tick();
+}
+async function start(){
+  const me=++run,on=()=>me===run&&token;demo=false;problem="";lastOk=0;live={};paint();
+  while(on()){try{await loadPeople();if(!on())return;await loadCalls(true);break}catch(e){if(!on())return;explain(e);if(e.status===403)return;await wait(20e3)}}
+  if(!on())return;paintPeople();
+  for(let i=0;on();i++){
+    try{await loadLive();if(!on())return;if(i&&i%2===0)await loadCalls(i%60===0);if(!on())return;lastOk=Date.now();problem="";paint()}catch(e){if(!on())return;explain(e)}
+    await wait(20e3);
+  }
+}
+$("redir").textContent=REDIRECT;$("signin").onclick=signIn;$("out").onclick=()=>signOut();
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+$("save").onclick=()=>{const v=$("cid").value.trim();if(v){keep.set("cid",v);problem="";paint()}};
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sort=b.dataset.s;keep.set("sort",sort);paint()});
+setInterval(tick,1000);sample();
+(async()=>{
+  const q=new URLSearchParams(location.search),p=tab.get("pkce");
+  if(q.has("code")||q.has("error")){
+    history.replaceState(null,"",REDIRECT);tab.set("pkce",null);
+    if(q.has("error")||!p||q.get("state")!==p.state)problem="Sign-in didn't finish. Please try again.";
+    else try{await getToken({grant_type:"authorization_code",code:q.get("code"),redirect_uri:REDIRECT,code_verifier:p.verifier})}
+    catch(e){problem=e.status?"RingCentral didn't accept the sign-in. Check the Client ID, and that the app type is Client-side web app.":"Couldn't reach RingCentral. Please try again."}
+  }
+  if(token)start();else paint();
+})();
+}
+</script></body></html>

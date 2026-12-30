@@ -606,6 +606,8 @@
 
     .main-content * { overflow-wrap: anywhere; word-break: break-word; }
   
+    #board-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.9rem; padding: 0.5rem 1rem; background: var(--cream2); border-bottom: 1px solid var(--cream3); font-size: 0.87rem; color: var(--text-mid); }
+    #board-note button { font: 600 0.82rem var(--body); padding: 0.3rem 0.8rem; border: 0; border-radius: 6px; background: var(--forest); color: var(--cream); cursor: pointer; }
 </style>
 </head>
 <body>
@@ -638,6 +640,26 @@
     <li><a href="https://analytics.ringcentral.com/live-reports/63435762007-1295255048-40ea0977-3145-4f9d-98fa-4c3ae2384c33" target="_blank" rel="noopener" class="tab-link" style="display:inline-block;text-decoration:none">📊 Live Call Board</a></li>
   </ul>
 </nav>
+
+<div id="board-note">
+  <span><strong>📊 Live Call Board:</strong> open it in Island, not Chrome. Using Chrome? Copy the link and paste it into Island.</span>
+  <button type="button" onclick="copyBoardLink(this)">Copy link</button>
+</div>
+<script>
+  async function copyBoardLink(btn) {
+    const url = document.querySelector('nav a[href*="live-reports"]').href;
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; }
+    catch (e) {
+      const t = document.createElement('textarea');
+      t.value = url; document.body.appendChild(t); t.select();
+      ok = document.execCommand('copy'); t.remove();
+    }
+    if (!ok) { prompt('Copy this link and paste it into Island:', url); return; }
+    btn.textContent = 'Copied. Paste it in Island';
+    setTimeout(() => { btn.textContent = 'Copy link'; }, 3000);
+  }
+</script>
 
 <main>
 
@@ -1100,7 +1122,7 @@
 <section id="resources" class="tab-content">
   <div class="page-title"><span>Module 03</span>Resources</div>
   <div class="resource-grid">
-    <a href="https://analytics.ringcentral.com/live-reports/63435762007-1295255048-40ea0977-3145-4f9d-98fa-4c3ae2384c33" target="_blank" rel="noopener" class="resource-item"><span class="resource-icon">📊</span> Live call board</a>
+    <a href="https://analytics.ringcentral.com/live-reports/63435762007-1295255048-40ea0977-3145-4f9d-98fa-4c3ae2384c33" target="_blank" rel="noopener" class="resource-item"><span class="resource-icon">📊</span> Live call board (open in Island)</a>
     <a href="https://agencygateway1.allstate.com/apstatic/welcome.html" target="_blank" class="resource-item"><span class="resource-icon">🏢</span> Allstate main page</a>
     <a href="#texts" onclick="showTab('welcome-text');window.scrollTo(0,0);return false" class="resource-item"><span class="resource-icon">✉️</span> Quote follow-up texts</a>
     <a href="https://app.ringcentral.com" target="_blank" class="resource-item"><span class="resource-icon">📞</span> Ring Central Web Browser</a>
